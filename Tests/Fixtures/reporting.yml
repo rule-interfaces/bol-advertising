@@ -1,0 +1,749 @@
+openapi: 3.0.1
+info:
+  title: Sponsored products reporting API
+  description: |
+    Sponsored products reporting API
+  version: 11.0.0
+security:
+  - JWT: []
+servers:
+  - url: /advertiser/sponsored-products/reporting
+paths:
+  /performance:
+    get:
+      tags:
+        - reporting
+      summary: 'Get performance report'
+      description: 'Get performance report'
+      operationId: 'getPerformance'
+      parameters:
+        - $ref: '#/components/parameters/entity-type'
+        - $ref: '#/components/parameters/entity-ids'
+        - $ref: '#/components/parameters/period-start-date'
+        - $ref: '#/components/parameters/period-end-date'
+      responses:
+        200:
+          $ref: '#/components/responses/GetPerformanceResponse'
+        400:
+          description: 'The request could not be processed. The client needs to modify the request before submitting again.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        401:
+          description: 'Missing or invalid access token.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        500:
+          description: 'The request could not be processed because of a server problem. Please try again later. If the problem persists, please submit a ticket.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /performance/target-page:
+    get:
+      tags:
+        - reporting
+      summary: 'Get performance report split by targetPage type [SEARCH, CATEGORY, PDP] on ad-group level'
+      description: 'Get performance report split by targetPage type [SEARCH, CATEGORY, PDP] on ad-group level'
+      operationId: 'getTargetPagePerformance'
+      parameters:
+        - $ref: '#/components/parameters/ad-group-ids'
+        - $ref: '#/components/parameters/period-start-date'
+        - $ref: '#/components/parameters/period-end-date'
+      responses:
+        200:
+          $ref: '#/components/responses/GetTargetPagePerformanceResponse'
+        400:
+          description: 'The request could not be processed. The client needs to modify the request before submitting again.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        401:
+          description: 'Missing or invalid access token.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        500:
+          description: 'The request could not be processed because of a server problem. Please try again later. If the problem persists, please submit a ticket.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /performance/advertiser:
+    get:
+      tags:
+        - reporting
+      summary: 'Get performance report on the advertiser level'
+      description: 'Get performance report on the advertiser level'
+      operationId: 'getAdvertiserPerformance'
+      parameters:
+        - $ref: '#/components/parameters/period-start-date'
+        - $ref: '#/components/parameters/period-end-date'
+      responses:
+        200:
+          $ref: '#/components/responses/GetAdvertiserPerformanceResponse'
+        400:
+          description: 'The request could not be processed. The client needs to modify the request before submitting again.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        401:
+          description: 'Missing or invalid access token.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        500:
+          description: 'The request could not be processed because of a server problem. Please try again later. If the problem persists, please submit a ticket.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /performance/search-term:
+    get:
+      tags:
+        - reporting
+      summary: 'Get performance report split by searchTerm on ad-group level'
+      description: 'Get performance report split by searchTerm on ad-group level'
+      operationId: 'getSearchTermPerformance'
+      parameters:
+        - $ref: '#/components/parameters/ad-group-ids'
+        - $ref: '#/components/parameters/period-start-date'
+        - $ref: '#/components/parameters/period-end-date'
+        - $ref: '#/components/parameters/page'
+        - $ref: '#/components/parameters/page-size'
+      responses:
+        200:
+          $ref: '#/components/responses/GetSearchTermPerformanceResponse'
+        400:
+          description: 'The request could not be processed. The client needs to modify the request before submitting again.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        401:
+          description: 'Missing or invalid access token.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        500:
+          description: 'The request could not be processed because of a server problem. Please try again later. If the problem persists, please submit a ticket.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /performance/category:
+    get:
+      tags:
+        - reporting
+      summary: 'Get performance report split by category on ad-group level'
+      description: 'Get performance report split by category on ad-group level'
+      operationId: 'getCategoryPerformance'
+      parameters:
+        - $ref: '#/components/parameters/ad-group-ids'
+        - $ref: '#/components/parameters/period-start-date'
+        - $ref: '#/components/parameters/period-end-date'
+        - $ref: '#/components/parameters/page'
+        - $ref: '#/components/parameters/page-size'
+      responses:
+        200:
+          $ref: '#/components/responses/GetCategoryPerformanceResponse'
+        400:
+          description: 'The request could not be processed. The client needs to modify the request before submitting again.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        401:
+          description: 'Missing or invalid access token.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        500:
+          description: 'The request could not be processed because of a server problem. Please try again later. If the problem persists, please submit a ticket.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+components:
+  responses:
+    GetPerformanceResponse:
+      description: 'Performance report'
+      content:
+        application/json:
+          schema:
+            properties:
+              total:
+                allOf:
+                  - $ref: '#/components/schemas/PerformanceMetrics'
+                  - type: object
+                    properties:
+                      averageWinningBid:
+                        $ref: '#/components/schemas/averageWinningBid'
+              subTotals:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PerformanceMetricsWithIds'
+    GetAdvertiserPerformanceResponse:
+      description: 'Performance report on the advertiser level'
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/PerformanceMetrics'
+    GetTargetPagePerformanceResponse:
+      description: 'Performance report split by targetPage type [SEARCH, CATEGORY, PDP] on ad-group level'
+      content:
+        application/json:
+          schema:
+            properties:
+              total:
+                allOf:
+                  - $ref: '#/components/schemas/PerformanceMetrics'
+                  - type: object
+                    properties:
+                      averageWinningBid:
+                        $ref: '#/components/schemas/averageWinningBid'
+              subTotals:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PerformanceMetricsWithTargetPage'
+    GetSearchTermPerformanceResponse:
+      description: 'Performance report split by searchTerm on ad-group level'
+      content:
+        application/json:
+          schema:
+            properties:
+              entityCount:
+                $ref: '#/components/schemas/entityCount'
+              total:
+                allOf:
+                  - $ref: '#/components/schemas/PerformanceMetrics'
+                  - type: object
+                    properties:
+                      averageWinningBid:
+                        $ref: '#/components/schemas/averageWinningBid'
+                  - type: object
+                    properties:
+                      searchVolume:
+                        $ref: '#/components/schemas/searchVolume'
+                  - type: object
+                    properties:
+                      impressionShare:
+                        $ref: '#/components/schemas/impressionShare'
+                  - type: object
+                    properties:
+                      totalImpressions:
+                        $ref: '#/components/schemas/totalImpressions'
+                  - type: object
+                    properties:
+                      clickShare:
+                        $ref: '#/components/schemas/clickShare'
+                  - type: object
+                    properties:
+                      totalClicks:
+                        $ref: '#/components/schemas/totalClicks'
+              subTotals:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PerformanceMetricsWithSearchTerm'
+    GetCategoryPerformanceResponse:
+      description: 'Performance report split by category on ad-group level'
+      content:
+        application/json:
+          schema:
+            properties:
+              entityCount:
+                $ref: '#/components/schemas/entityCount'
+              total:
+                allOf:
+                  - $ref: '#/components/schemas/PerformanceMetrics'
+                  - type: object
+                    properties:
+                      averageWinningBid:
+                        $ref: '#/components/schemas/averageWinningBid'
+                  - type: object
+                    properties:
+                      categoryVolume:
+                        $ref: '#/components/schemas/categoryVolume'
+                  - type: object
+                    properties:
+                      impressionShare:
+                        $ref: '#/components/schemas/impressionShare'
+                  - type: object
+                    properties:
+                      totalImpressions:
+                        $ref: '#/components/schemas/totalImpressions'
+                  - type: object
+                    properties:
+                      clickShare:
+                        $ref: '#/components/schemas/clickShare'
+                  - type: object
+                    properties:
+                      totalClicks:
+                        $ref: '#/components/schemas/totalClicks'
+              subTotals:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PerformanceMetricsWithCategory'
+    GetProductPerformanceResponse:
+      description: 'Performance report split by productId on ad-group level'
+      content:
+        application/json:
+          schema:
+            properties:
+              entityCount:
+                $ref: '#/components/schemas/entityCount'
+              total:
+                allOf:
+                  - $ref: '#/components/schemas/PerformanceMetrics'
+                  - type: object
+                    properties:
+                      averageWinningBid:
+                        $ref: '#/components/schemas/averageWinningBid'
+                  - type: object
+                    properties:
+                      productVolume:
+                        $ref: '#/components/schemas/productVolume'
+                  - type: object
+                    properties:
+                      impressionShare:
+                        $ref: '#/components/schemas/impressionShare'
+                  - type: object
+                    properties:
+                      totalImpressions:
+                        $ref: '#/components/schemas/totalImpressions'
+                  - type: object
+                    properties:
+                      clickShare:
+                        $ref: '#/components/schemas/clickShare'
+                  - type: object
+                    properties:
+                      totalClicks:
+                        $ref: '#/components/schemas/totalClicks'
+              subTotals:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PerformanceMetricsWithProduct'
+  schemas:
+    Violation:
+      type: object
+      properties:
+        name:
+          type: string
+          example: 'exampleValue'
+        reason:
+          type: string
+          example: "Request contains invalid value(s): 'INVALID', allowed values: ALLOWED_VALUE1, ALLOWED_VALUE2."
+    Problem:
+      type: object
+      properties:
+        violations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Violation'
+        type:
+          type: string
+          format: uri
+          example: 'https://api.bol.com/problems'
+        host:
+          type: string
+          example: 'Instance-001'
+        detail:
+          type: string
+          example: 'Bad request'
+        status:
+          type: integer
+          format: int32
+          example: 400
+        title:
+          type: string
+          example: 'Error validating request. Consult the bol.com API documentation for more information.'
+    PerformanceMetricsWithIds:
+      allOf:
+        - type: object
+          properties:
+            entityType:
+              $ref: '#/components/schemas/entityType'
+            entityId:
+              $ref: '#/components/schemas/entityId'
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+            campaignId:
+              $ref: '#/components/schemas/campaignId'
+            averageWinningBid:
+              $ref: '#/components/schemas/averageWinningBid'
+        - $ref: '#/components/schemas/PerformanceMetrics'
+    PerformanceMetricsWithTargetPage:
+      allOf:
+        - type: object
+          properties:
+            targetPage:
+              $ref: '#/components/schemas/targetPage'
+            campaignId:
+              $ref: '#/components/schemas/campaignId'
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+            averageWinningBid:
+              $ref: '#/components/schemas/averageWinningBid'
+        - $ref: '#/components/schemas/PerformanceMetrics'
+    PerformanceMetricsWithSearchTerm:
+      allOf:
+        - type: object
+          properties:
+            searchTerm:
+              $ref: '#/components/schemas/searchTerm'
+            keywordId:
+              $ref: '#/components/schemas/keywordId'
+            keywordText:
+              $ref: '#/components/schemas/keywordText'
+            keywordMatchType:
+              $ref: '#/components/schemas/keywordMatchType'
+            campaignId:
+              $ref: '#/components/schemas/campaignId'
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+            averageWinningBid:
+              $ref: '#/components/schemas/averageWinningBid'
+            searchVolume:
+              $ref: '#/components/schemas/searchVolume'
+            impressionShare:
+              $ref: '#/components/schemas/impressionShare'
+            totalImpressions:
+              $ref: '#/components/schemas/totalImpressions'
+            clickShare:
+              $ref: '#/components/schemas/clickShare'
+            totalClicks:
+              $ref: '#/components/schemas/totalClicks'
+        - $ref: '#/components/schemas/PerformanceMetrics'
+    PerformanceMetricsWithCategory:
+      allOf:
+        - type: object
+          properties:
+            campaignId:
+              $ref: '#/components/schemas/campaignId'
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+            targetCategoryId:
+              $ref: '#/components/schemas/targetCategoryId'
+            categoryId:
+              $ref: '#/components/schemas/categoryId'
+            categoryVolume:
+              $ref: '#/components/schemas/categoryVolume'
+            averageWinningBid:
+              $ref: '#/components/schemas/averageWinningBid'
+            impressionShare:
+              $ref: '#/components/schemas/impressionShare'
+            totalImpressions:
+              $ref: '#/components/schemas/totalImpressions'
+            clickShare:
+              $ref: '#/components/schemas/clickShare'
+            totalClicks:
+              $ref: '#/components/schemas/totalClicks'
+        - $ref: '#/components/schemas/PerformanceMetrics'
+    PerformanceMetricsWithProduct:
+      allOf:
+        - type: object
+          properties:
+            campaignId:
+              $ref: '#/components/schemas/campaignId'
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+            targetProductId:
+              $ref: '#/components/schemas/targetProductId'
+            productId:
+              $ref: '#/components/schemas/productId'
+            productVolume:
+              $ref: '#/components/schemas/productVolume'
+            averageWinningBid:
+              $ref: '#/components/schemas/averageWinningBid'
+            impressionShare:
+              $ref: '#/components/schemas/impressionShare'
+            totalImpressions:
+              $ref: '#/components/schemas/totalImpressions'
+            clickShare:
+              $ref: '#/components/schemas/clickShare'
+            totalClicks:
+              $ref: '#/components/schemas/totalClicks'
+        - $ref: '#/components/schemas/PerformanceMetrics'
+    PerformanceMetrics:
+      type: object
+      properties:
+        impressions:
+          type: integer
+          format: int64
+          nullable: false
+          example: 21
+          description: "Number of viewable impressions"
+        clicks:
+          type: integer
+          format: int64
+          nullable: false
+          example: 121
+          description: 'Number of clicks'
+        ctr:
+          type: number
+          nullable: true
+          example: 0.125
+          description: 'Ratio of clicks to viewable impressions'
+        conversions14d:
+          type: integer
+          format: int64
+          nullable: false
+          example: 12
+          description: 'Total number of conversions in last 14 days'
+        directConversions14d:
+          type: integer
+          format: int64
+          nullable: false
+          example: 10
+          description: 'Number of direct conversions in 14 days'
+        indirectConversions14d:
+          type: integer
+          format: int64
+          nullable: false
+          example: 2
+          description: 'Number of indirect conversions14d in 14 days'
+        conversionRate14d:
+          type: number
+          nullable: true
+          example: 0.2555
+          description: 'Ratio of conversions14d to clicks in 14 days'
+        averageCpc:
+          type: number
+          nullable: true
+          example: 0.38
+          description: 'Costs per click'
+        sales14d:
+          type: number
+          nullable: false
+          example: 50.25
+          description: 'Amount of sales'
+        cost:
+          type: number
+          nullable: false
+          example: 125.89
+          description: 'Amount of costs'
+        acos14d:
+          type: number
+          nullable: true
+          example: 0.1234
+          description: 'Advertising cost of sales'
+        roas14d:
+          type: number
+          nullable: true
+          example: 0.2222
+          description: 'Return on ad spend in 14 days'
+    entityType:
+      type: string
+      enum: [ CAMPAIGN, AD_GROUP, AD, KEYWORD, TARGET_CATEGORY ]
+      nullable: false
+      example: 'AD'
+      description: The type of an entity
+    entityId:
+      type: string
+      nullable: false
+      example: '000001'
+      description: 'The id of the entity'
+    adGroupId:
+      type: string
+      example: '000001'
+      description: 'The id of the adGroup'
+      nullable: true
+    campaignId:
+      type: string
+      nullable: false
+      example: '000001'
+      description: 'The id of the campaign'
+    targetPage:
+      type: string
+      enum: [ SEARCH, CATEGORY, PDP ]
+      nullable: false
+      example: 'SEARCH'
+      description: 'The type of the targetPage'
+    averageWinningBid:
+      type: number
+      nullable: false
+      example: 1.23
+      description: 'Average winning bid'
+    winRate:
+      type: number
+      nullable: true
+      example: 0.53
+      description: 'Auction win rate'
+    searchTerm:
+      type: string
+      nullable: false
+      example: 'phone cover'
+      description: 'The searchTerm user entered in search page'
+    searchVolume:
+      type: integer
+      nullable: true
+      deprecated: true
+      example: 30
+      description: 'The number of searches on this search term'
+    keywordId:
+      type: string
+      nullable: true
+      example: '000001'
+      description: 'The id of the keyword that matched with searchTerm'
+    keywordText:
+      type: string
+      nullable: true
+      example: 'phone cover'
+      description: 'The keywordText that matched with searchTerm'
+    keywordMatchType:
+      type: string
+      enum: [ EXACT, PHRASE ]
+      nullable: true
+      example: 'EXACT'
+      description: 'The match type of keywordText and searchTerm'
+    entityCount:
+      type: integer
+      format: int32
+      nullable: false
+      example: 150
+      description: 'Total count of the entities found matching the requested filter'
+    categoryVolume:
+      type: integer
+      nullable: true
+      deprecated: true
+      example: 30
+      description: 'The number of responses on this category'
+    categoryId:
+      type: string
+      nullable: false
+      example: '200341'
+      description: 'The id of the category page that the user has viewed'
+    targetCategoryId:
+      type: string
+      nullable: true
+      example: '1000000000000205'
+      description: 'Target category pointing to this categoryId'
+    productVolume:
+      type: integer
+      nullable: false
+      example: 24
+      description: 'The number of responses on this product page'
+    productId:
+      type: string
+      nullable: false
+      example: '9300000037536859'
+      description: 'The id of the product page that the user has viewed'
+    targetProductId:
+      type: string
+      nullable: true
+      example: '1000000000000205'
+      description: 'Target productId pointing to this productId'
+    impressionShare:
+      type: number
+      nullable: true
+      example: 0.5555
+      description: 'The percentage of viewable impressions that your ads receive compared to the total
+        number of viewable impressions that your ads could get'
+    totalImpressions:
+      type: integer
+      nullable: false
+      example: 1024
+      description: 'The total number of viewable impressions that your ads could get'
+    clickShare:
+      type: number
+      nullable: false
+      example: 0.5555
+      description: 'The percentage of clicks that your ads receive compared to the total
+        number of clicks that your ads could get'
+    totalClicks:
+      type: integer
+      nullable: false
+      example: 1024
+      description: 'The total number of clicks that your ads could get'
+  parameters:
+    page:
+      name: page
+      in: query
+      required: false
+      description: if supplied only return entities in the given page
+      schema:
+        type: integer
+        example: 1
+    page-size:
+      name: page-size
+      in: query
+      required: false
+      description: if supplied only return number of entities of the specified page size
+      schema:
+        type: integer
+        maximum: 100
+        example: 50
+    advertiser-id:
+      name: advertiser-id
+      in: query
+      required: true
+      description: The ID of an advertiser
+      schema:
+        type: string
+    period-start-date:
+      name: period-start-date
+      in: query
+      required: true
+      description: The inclusive start date of the requested period should be provided in the 'YYYY-MM-DD' format. It can be set to a value representing today or any date within the last 30 days period.
+      schema:
+        type: string
+        format: date
+        example: '2024-04-22'
+    period-end-date:
+      name: period-end-date
+      in: query
+      required: true
+      description: The inclusive end date of the requested period should be provided in the 'YYYY-MM-DD' format. It can be set to a value representing today or any date within the last 30 days period.
+      schema:
+        type: string
+        format: date
+        example: '2024-04-23'
+    entity-type:
+      name: entity-type
+      in: query
+      required: true
+      description: The type of an entity
+      schema:
+        type: string
+        enum: [ CAMPAIGN, AD_GROUP, AD, KEYWORD, TARGET_CATEGORY, TARGET_PRODUCT ]
+        example: 'AD'
+    entity-ids:
+      name: entity-ids
+      in: query
+      required: true
+      description: The list of entity ids
+      schema:
+        type: array
+        items:
+          $ref: '#/components/schemas/entityId'
+        maxItems: 100
+        minItems: 1
+    ad-group-id:
+      name: ad-group-id
+      in: query
+      required: true
+      description: The id of an ad-group
+      schema:
+        type: string
+        example: '1000000000000205'
+    ad-group-ids:
+      name: ad-group-ids
+      in: query
+      required: true
+      description: The list of ad-group ids
+      schema:
+        type: array
+        items:
+          $ref: '#/components/schemas/adGroupId'
+        maxItems: 100
+        minItems: 1

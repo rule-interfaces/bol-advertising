@@ -1,0 +1,266 @@
+openapi: 3.0.3
+info:
+  title: Sponsored products insights API
+  description: Sponsored products insights API
+  version: 11.0.0
+security:
+  - JWT: []
+servers:
+  - url: /advertiser/sponsored-products/insights
+paths:
+  /search-terms:
+    post:
+      summary: 'Get insights for search-terms'
+      description: 'Get average winning bids for provided exact search terms'
+      operationId: listSearchTermInsights
+      tags:
+        - insights
+      requestBody:
+        $ref: '#/components/requestBodies/SearchTermRequestBody'
+      responses:
+        200:
+          $ref: '#/components/responses/GetSearchTermBidInsightsResponse'
+        400:
+          description: 'The request could not be processed. The client needs to modify the request before submitting again.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        401:
+          description: 'Missing or invalid access token.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        500:
+          description: 'The request could not be processed because of a server problem. Please try again later. If the problem persists, please submit a ticket.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /categories:
+    post:
+      summary: 'Get insights for categories'
+      description: 'Get average winning bids for provided categories'
+      operationId: listCategoryInsights
+      tags:
+        - insights
+      requestBody:
+        $ref: '#/components/requestBodies/CategoryRequestBody'
+      responses:
+        200:
+          $ref: '#/components/responses/GetCategoryBidInsightsResponse'
+        400:
+          description: 'The request could not be processed. The client needs to modify the request before submitting again.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        401:
+          description: 'Missing or invalid access token.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        500:
+          description: 'The request could not be processed because of a server problem. Please try again later. If the problem persists, please submit a ticket.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /pdps:
+    post:
+      summary: 'Get insights for product detail pages'
+      description: 'Get average winning bids for provided pdp categories'
+      operationId: listPdpInsights
+      tags:
+        - insights
+      requestBody:
+        $ref: '#/components/requestBodies/PdpRequestBody'
+      responses:
+        200:
+          $ref: '#/components/responses/GetPdpBidInsightsResponse'
+        400:
+          description: 'The request could not be processed. The client needs to modify the request before submitting again.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        401:
+          description: 'Missing or invalid access token.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        500:
+          description: 'The request could not be processed because of a server problem. Please try again later. If the problem persists, please submit a ticket.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+components:
+  requestBodies:
+    SearchTermRequestBody:
+      description: The list of search-terms
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - searchTerms
+            properties:
+              searchTerms:
+                type: array
+                items:
+                  $ref: '#/components/schemas/searchTerm'
+                uniqueItems: true
+                maxItems: 100
+                minItems: 1
+    CategoryRequestBody:
+      description: The list of category-ids
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - categoryIds
+            properties:
+              categoryIds:
+                type: array
+                items:
+                  $ref: '#/components/schemas/categoryId'
+                maxItems: 100
+                minItems: 1
+    PdpRequestBody:
+      description: The list of pdp category-ids
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - categoryIds
+            properties:
+              categoryIds:
+                type: array
+                items:
+                  $ref: '#/components/schemas/pdpCategoryId'
+                maxItems: 100
+                minItems: 1
+  responses:
+    InternalServerError:
+      description: 'Server error, An unexpected condition was encountered.'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    BadRequestError:
+      description: 'Bad Request'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    GetSearchTermBidInsightsResponse:
+      description: 'A list of average winning bids for search terms'
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              searchTermInsights:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    searchTerm:
+                      $ref: '#/components/schemas/searchTerm'
+                    averageWinningBid:
+                      $ref: '#/components/schemas/averageWinningBid'
+    GetCategoryBidInsightsResponse:
+      description: 'A list of average winning bids for categories'
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              categoryInsights:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    categoryId:
+                      $ref: '#/components/schemas/categoryId'
+                    averageWinningBid:
+                      $ref: '#/components/schemas/averageWinningBid'
+    GetPdpBidInsightsResponse:
+      description: 'A list of average winning bids for pdp categories'
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              pdpInsights:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    categoryId:
+                      $ref: '#/components/schemas/pdpCategoryId'
+                    averageWinningBid:
+                      $ref: '#/components/schemas/averageWinningBid'
+  schemas:
+    searchTerm:
+      type: string
+      nullable: false
+      example: 'phone cover'
+      description: 'The searchTerm user entered in search page'
+    categoryId:
+      type: string
+      nullable: false
+      example: '200341'
+      description: 'The id of the category page that the user has viewed'
+    pdpCategoryId:
+      type: string
+      nullable: false
+      example: '200341'
+      description: 'The categoryId of the pdp that the user has viewed'
+    averageWinningBid:
+      type: number
+      nullable: true
+      example: 1.23
+      description: 'Average winning bid'
+    Violation:
+      type: object
+      properties:
+        name:
+          type: string
+          example: 'exampleValue'
+        reason:
+          type: string
+          example: "Request contains invalid value(s): 'INVALID', allowed values: ALLOWED_VALUE1, ALLOWED_VALUE2."
+    Problem:
+      type: object
+      properties:
+        violations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Violation'
+        type:
+          type: string
+          format: uri
+          example: 'https://api.bol.com/problems'
+        host:
+          type: string
+          example: 'Instance-001'
+        detail:
+          type: string
+          example: 'Bad request'
+        status:
+          type: integer
+          format: int32
+          example: 400
+        title:
+          type: string
+          example: 'Error validating request. Consult the bol.com API documentation for more information.'

@@ -1,0 +1,1207 @@
+openapi: 3.0.1
+info:
+  title: Sponsored products budget management API
+  description: Sponsored products budget management API
+  version: 11.0.0
+security:
+  - JWT: []
+servers:
+  - url: /advertiser/sponsored-products/budget-management
+paths:
+  /campaign-budgets/list:
+    post:
+      tags:
+        - campaign-budgets
+      summary: Get pages of campaign budgets of the advertiser
+      description: Returns a list of campaign budgets related to the advertiser.
+      operationId: getCampaignBudgets
+      requestBody:
+        $ref: '#/components/requestBodies/CampaignIdsFilterRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/ListCampaignBudgetResponse'
+        '400':
+          $ref: "#/components/responses/BadRequestError"
+        '404':
+          $ref: "#/components/responses/NotFoundError"
+        '500':
+          $ref: "#/components/responses/InternalServerError"
+  /account-budgets:
+    post:
+      tags:
+        - account-budgets
+      summary: Create list of account budget for the advertiser
+      description: Creates list of account budget for the advertiser
+      operationId: postAccountBudgets
+      requestBody:
+        $ref: '#/components/requestBodies/CreateAccountBudgetsRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/AccountBudgetResponse'
+        '400':
+          $ref: "#/components/responses/BadRequestError"
+        '500':
+          $ref: "#/components/responses/InternalServerError"
+    put:
+      tags:
+        - account-budgets
+      summary: Update list of account budget of the advertiser
+      description: Update list of account budget of the advertiser
+      operationId: updateAccountBudgets
+      requestBody:
+        $ref: '#/components/requestBodies/UpdateAccountBudgetsRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/AccountBudgetResponse'
+        '400':
+          $ref: "#/components/responses/BadRequestError"
+        '500':
+          $ref: "#/components/responses/InternalServerError"
+  /account-budgets/list:
+    post:
+      tags:
+        - account-budgets
+      summary: Get pages of account budgets of the advertiser
+      description: Returns a list of account budgets related to the advertiser.
+      operationId: getAccountBudgets
+      requestBody:
+        $ref: '#/components/requestBodies/AccountBudgetIdsFilterRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/ListAccountBudgetResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /budget-settings:
+    get:
+      tags:
+        - budget-settings
+      summary: Get the budget settings of the advertiser
+      description: Get the budget settings of the advertiser
+      operationId: getBudgetSettings
+      responses:
+        '200':
+          $ref: '#/components/responses/BudgetSettingsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      tags:
+        - budget-settings
+      summary: Update the budget settings of the advertiser
+      description: >
+        Update the budget settings of the advertiser. If the mode is changed to ADVANCED an account
+        budget must be present.
+      operationId: updateBudgetSettings
+      requestBody:
+        $ref: '#/components/requestBodies/BudgetSettingsRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/BudgetSettingsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '500':
+          $ref: "#/components/responses/InternalServerError"
+  /free-credits/list:
+    post:
+      tags:
+        - free-credits
+      summary: Get pages of free credit of the advertiser
+      description: Returns a list of free credit related to the advertiser.
+      operationId: getFreeCredits
+      requestBody:
+        $ref: '#/components/requestBodies/FreeCreditIdsFilterRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/ListFreeCreditResponse'
+        '400':
+          $ref: "#/components/responses/BadRequestError"
+        '404':
+          $ref: "#/components/responses/NotFoundError"
+        '500':
+          $ref: "#/components/responses/InternalServerError"
+  /billing-advertiser/list:
+    post:
+      tags:
+        - billing-advertisers
+      summary: Get all billing advertisers of the advertiser
+      description: Returns a list of all billing advertisers of the advertiser.
+      operationId: getBillingAdvertisers
+      responses:
+        '200':
+          $ref: '#/components/responses/ListBillingAdvertisersResponse'
+        '400':
+          $ref: "#/components/responses/BadRequestError"
+        '404':
+          $ref: "#/components/responses/NotFoundError"
+        '500':
+          $ref: "#/components/responses/InternalServerError"
+components:
+  requestBodies:
+    CampaignIdsFilterRequest:
+      description: Filter by campaign ids
+      required: false
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/campaignIdsFilter'
+              - $ref: '#/components/schemas/AbstractFilterSchema'
+            example:
+              filter:
+                campaignIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+              page: 1
+              pageSize: 5
+    CreateAccountBudgetsRequest:
+      description: 'Create list of accountBudgets request body'
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - accountBudgets
+            properties:
+              accountBudgets:
+                type: array
+                nullable: false
+                items:
+                  type: object
+                  allOf:
+                    - $ref: "#/components/schemas/createAccountBudgetSchema"
+          example:
+            accountBudgets:
+              - name: "budget-name"
+                amount:
+                  amount: 250
+                  currency: EUR
+                poNumber: "100"
+                billingAdvertiserId: "100"
+                startDate: "2023-12-12"
+                endDate: "2023-12-15"
+    UpdateAccountBudgetsRequest:
+      description: Update accountBudgets request body
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - accountBudgets
+            properties:
+              accountBudgets:
+                type: array
+                nullable: false
+                items:
+                  type: object
+                  allOf:
+                    - $ref: "#/components/schemas/updateAccountBudgetSchema"
+            example:
+              accountBudgets:
+                - name: "budget-name"
+                  accountBudgetId: "3cc0fbbb-e22c-4882-86eb-2cdbff68bb28"
+                  amount:
+                    amount: 250
+                    currency: EUR
+                  poNumber: "100"
+                  billingAdvertiserId: "100"
+                  startDate: "2023-12-12"
+                  endDate: "2023-12-15"
+                  state: "ENABLED"
+    AccountBudgetIdsFilterRequest:
+      description: Filter by account budget ids, names and po-numbers
+      required: false
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/accountBudgetFilter'
+              - $ref: '#/components/schemas/AbstractFilterSchema'
+            example:
+              filter:
+                accountBudgetIds:
+                  - "3d387176-0607-4793-b2c1-4c5e56bb8e8e"
+                  - "c2b589f5-0f43-4045-a225-2e6bafda6961"
+                  - "0f844867-1b14-4d55-b83a-a643a75eaeeb"
+                names:
+                  - "account budget name"
+                poNumbers:
+                  - "po-number-123"
+                states:
+                  - "ENABLED"
+              page: 1
+              pageSize: 5
+    BudgetSettingsRequest:
+      description: budget settings request
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - mode
+            properties:
+              mode:
+                $ref: '#/components/schemas/budgetModeEnum'
+            example:
+              mode: BASIC
+    CreateFreeCreditsRequest:
+      description: 'Create list of freeCredits request body'
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - freeCredits
+            properties:
+              freeCredits:
+                type: array
+                nullable: false
+                items:
+                  type: object
+                  allOf:
+                    - $ref: "#/components/schemas/createFreeCreditSchema"
+          example:
+            freeCredits:
+              - freeCreditId: "3cc0fbbb-e22c-4882-86eb-2cdbff68bb28"
+                name: "free credit name"
+                amount:
+                  amount: 250
+                  currency: EUR
+                startDate: "2023-12-12"
+                endDate: "2023-12-15"
+    UpdateFreeCreditsRequest:
+      description: Update freeCredits request body
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - freeCredits
+            properties:
+              freeCredits:
+                type: array
+                nullable: false
+                items:
+                  type: object
+                  allOf:
+                    - $ref: "#/components/schemas/updateFreeCreditSchema"
+            example:
+              freeCredits:
+                - name: "free credit name"
+                  freeCreditId: "3cc0fbbb-e22c-4882-86eb-2cdbff68bb28"
+                  amount:
+                    amount: 250
+                    currency: EUR
+                  startDate: "2023-12-12"
+                  endDate: "2023-12-15"
+                  state: "ENABLED"
+    FreeCreditIdsFilterRequest:
+      description: Filter by free credit ids, names
+      required: false
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/AbstractFilterSchema'
+            example:
+              page: 1
+              pageSize: 5
+  responses:
+    AccountBudgetResponse:
+      description: Multi status account budget bulk operation response with success and error arrays
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              accountBudgets:
+                type: object
+                properties:
+                  success:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AccountBudgetSuccess'
+                  error:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              $ref: '#/components/examples/AccountBudgetResponseExample'
+    ListCampaignBudgetResponse:
+      description: campaign budgets of the advertiser
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - campaignBudgets
+            properties:
+              campaignBudgets:
+                type: array
+                minItems: 0
+                items:
+                  type: object
+                  allOf:
+                    - $ref: "#/components/schemas/campaignBudgetResponse"
+          examples:
+            example:
+              $ref: "#/components/examples/ListCampaignsResponseExample"
+    ListAccountBudgetResponse:
+      description: account budgets of the advertiser
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - accountBudgets
+            properties:
+              accountBudgets:
+                type: array
+                minItems: 0
+                items:
+                  type: object
+                  allOf:
+                    - $ref: "#/components/schemas/accountBudgetResponse"
+          examples:
+            example:
+              $ref: "#/components/examples/ListAccountBudgetResponseExample"
+    BudgetSettingsResponse:
+      description: budget settings
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - mode
+            properties:
+              mode:
+                $ref: '#/components/schemas/budgetModeEnum'
+          example:
+            mode: BASIC
+    FreeCreditResponse:
+      description: Multi status free credit bulk operation response with success and error arrays
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              freeCredits:
+                type: object
+                properties:
+                  success:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/FreeCreditSuccess'
+                  error:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              $ref: '#/components/examples/FreeCreditResponseExample'
+    ListFreeCreditResponse:
+      description: free credits of the advertiser
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - freeCredits
+            properties:
+              freeCredits:
+                type: array
+                minItems: 0
+                items:
+                  type: object
+                  allOf:
+                    - $ref: "#/components/schemas/freeCreditResponse"
+          examples:
+            example:
+              $ref: "#/components/examples/ListFreeCreditResponseExample"
+    ListBillingAdvertisersResponse:
+      description: billing advertisers of the advertiser
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - billingAdvertisers
+            properties:
+              billingAdvertisers:
+                type: array
+                minItems: 0
+                items:
+                  type: object
+                  allOf:
+                    - $ref: "#/components/schemas/billingAdvertiserResponse"
+          examples:
+            example:
+              $ref: "#/components/examples/ListBillingAdvertiserResponseExample"
+    InternalServerError:
+      description: Server error, An unexpected condition was encountered.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/InternalServerError'
+    BadRequestError:
+      description: 'Bad Request'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BadRequestError'
+    NotFoundError:
+      description: 'Not Found'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/NotFoundError'
+  schemas:
+    Violation:
+      type: object
+      required:
+        - name
+        - reason
+      properties:
+        name:
+          type: string
+          description: The name of the violation for the specific result.
+        reason:
+          type: string
+          description: The reason for the violation for the specific result.
+    Error:
+      type: object
+      required:
+        - index
+        - violations
+      properties:
+        index:
+          type: integer
+          description: Index of the operation.
+        violations:
+          type: array
+          description: A list of errors for the specific result.
+          items:
+            $ref: '#/components/schemas/Violation'
+    AccountBudgetSuccess:
+      type: object
+      required:
+        - accountBudgetId
+        - index
+        - accountBudget
+      properties:
+        accountBudgetId:
+          $ref: '#/components/schemas/accountBudgetId'
+        index:
+          type: integer
+          description: Index of the operation
+        accountBudget:
+          $ref: '#/components/schemas/accountBudgetResponse'
+    FreeCreditSuccess:
+      type: object
+      required:
+        - freeCreditId
+        - index
+        - freeCredit
+      properties:
+        freeCreditId:
+          $ref: '#/components/schemas/freeCreditId'
+        index:
+          type: integer
+          description: Index of the operation
+        freeCredit:
+          $ref: '#/components/schemas/freeCreditResponse'
+    createAccountBudgetSchema:
+      allOf:
+        - type: object
+          required:
+            - name
+            - amount
+          properties:
+            name:
+              type: string
+              description: The name of the account budget
+              minLength: 1
+              maxLength: 128
+              nullable: false
+            startDate:
+              type: string
+              format: date
+              nullable: true
+              description: >-
+                The starting date for the account budget. This is the first day the
+                account budget is running (when enabled). This has to be today or in the future. Format: YYYY-MM-DD. When this
+                field is empty, It will be set to today's date.
+            endDate:
+              type: string
+              format: date
+              nullable: true
+              description: >-
+                The ending date for the account budget. This is the last (full) day the
+                account budget is running (when enabled). Format: YYYY-MM-DD. When this
+                field is empty, the budget will be active as long as the budget still has a balance.
+            amount:
+              type: object
+              description: The amount of account budget
+              required:
+                - amount
+                - currency
+              properties:
+                amount:
+                  $ref: '#/components/schemas/budgetAmount'
+                currency:
+                  $ref: '#/components/schemas/currency'
+            poNumber:
+              $ref: '#/components/schemas/poNumber'
+            billingAdvertiserId:
+              $ref: '#/components/schemas/billingAdvertiserId'
+    updateAccountBudgetSchema:
+      allOf:
+        - type: object
+          required:
+            - accountBudgetId
+            - name
+            - state
+            - startDate
+            - amount
+          properties:
+            accountBudgetId:
+              $ref: '#/components/schemas/accountBudgetId'
+            name:
+              type: string
+              description: The name of the account budget
+              minLength: 1
+              maxLength: 128
+              nullable: false
+            startDate:
+              type: string
+              format: date
+              nullable: true
+              description: >-
+                The starting date for the account budget. This is the first day the
+                account budget is running (when enabled). This has to be today or in the future. Format: YYYY-MM-DD. When this
+                field is empty, It will be set to today's date.
+            endDate:
+              type: string
+              format: date
+              nullable: true
+              description: >-
+                The ending date for the account budget. This is the last (full) day the
+                account budget is running (when enabled). Format: YYYY-MM-DD. When this
+                field is empty, the budget will be active as long as the budget still has a balance.
+            amount:
+              type: object
+              description: The amount of account budget
+              required:
+                - amount
+                - currency
+              properties:
+                amount:
+                  $ref: '#/components/schemas/budgetAmount'
+                currency:
+                  $ref: '#/components/schemas/currency'
+            poNumber:
+              $ref: '#/components/schemas/poNumber'
+            billingAdvertiserId:
+              $ref: '#/components/schemas/billingAdvertiserId'
+            state:
+              $ref: '#/components/schemas/accountBudgetStateEnum'
+    accountBudgetResponse:
+      type: object
+      description: The resulting account budget
+      required:
+        - accountBudgetId
+        - name
+        - spend
+        - amount
+        - startDate
+        - state
+      properties:
+        accountBudgetId:
+          $ref: "#/components/schemas/accountBudgetId"
+        name:
+          type: string
+          description: The name of the account budget
+          minLength: 1
+          maxLength: 128
+          nullable: false
+        amount:
+          type: object
+          description: Total budget of account budget
+          required:
+            - amount
+            - currency
+          properties:
+            amount:
+              $ref: '#/components/schemas/budgetAmount'
+            currency:
+              $ref: '#/components/schemas/currency'
+        spend:
+          type: object
+          description: Total spend of account budget
+          required:
+            - amount
+            - currency
+          properties:
+            amount:
+              $ref: '#/components/schemas/amount'
+            currency:
+              $ref: '#/components/schemas/currency'
+        startDate:
+          $ref: '#/components/schemas/startDate'
+        endDate:
+          $ref: '#/components/schemas/endDate'
+        poNumber:
+          $ref: '#/components/schemas/poNumber'
+        billingAdvertiserId:
+          $ref: '#/components/schemas/billingAdvertiserId'
+        state:
+          $ref: '#/components/schemas/accountBudgetStateEnum'
+    campaignBudgetResponse:
+      type: object
+      description: The resulting campaign
+      required:
+        - campaignId
+      properties:
+        campaignId:
+          $ref: '#/components/schemas/campaignId'
+        totalBudget:
+          type: object
+          description: Total campaign budget
+          required:
+            - amount
+            - currency
+          properties:
+            amount:
+              $ref: '#/components/schemas/amount'
+            currency:
+              $ref: '#/components/schemas/currency'
+        dailyBudget:
+          type: object
+          description: Daily campaign budget
+          required:
+            - amount
+            - currency
+          properties:
+            amount:
+              $ref: '#/components/schemas/amount'
+            currency:
+              $ref: '#/components/schemas/currency'
+        totalSpend:
+          type: object
+          description: Total spend on campaign
+          required:
+            - amount
+            - currency
+          properties:
+            amount:
+              $ref: '#/components/schemas/amount'
+            currency:
+              $ref: '#/components/schemas/currency'
+        dailySpend:
+          type: object
+          description: Daily spend on campaign
+          required:
+            - amount
+            - currency
+          properties:
+            amount:
+              $ref: '#/components/schemas/amount'
+            currency:
+              $ref: '#/components/schemas/currency'
+    billingAdvertiserResponse:
+      type: object
+      description: The billing advertiser
+      required:
+        - advertiserId
+        - name
+      properties:
+        advertiserId:
+          type: string
+          description: The billing advertiser id
+          nullable: false
+        name:
+          type: string
+          description: The name of the billing advertiser
+          nullable: false
+    page:
+      description: if supplied only return entities in the given page
+      type: integer
+      nullable: true
+      minimum: 1
+      default: 1
+    pageSize:
+      description: if supplied only return number of entities of the specified page size
+      type: integer
+      nullable: true
+      minimum: 1
+      default: 50
+      maximum: 100
+    AbstractFilterSchema:
+      type: object
+      nullable: true
+      properties:
+        page:
+          $ref: '#/components/schemas/page'
+        pageSize:
+          $ref: '#/components/schemas/pageSize'
+    campaignIdsFilter:
+      type: object
+      nullable: true
+      properties:
+        filter:
+          type: object
+          nullable: true
+          properties:
+            campaignIds:
+              type: array
+              maxItems: 100
+              nullable: true
+              items:
+                type: string
+                description: Maximum 100 campaign ids
+                allOf:
+                  - type: string
+                    description: The id of the campaign
+    accountBudgetFilter:
+      type: object
+      nullable: true
+      properties:
+        filter:
+          type: object
+          nullable: true
+          properties:
+            accountBudgetIds:
+              description: List of account budget ids
+              type: array
+              maxItems: 100
+              nullable: true
+              items:
+                type: string
+                description: Maximum 100 account budget ids
+                allOf:
+                  - type: string
+                    description: The id of the account budget
+            names:
+              description: List of names
+              type: array
+              maxItems: 100
+              nullable: true
+              items:
+                type: string
+                description: Maximum 100 account budget names
+                allOf:
+                  - type: string
+                    description: The name of the account budget
+            poNumbers:
+              description: List of po-numbers
+              type: array
+              maxItems: 100
+              nullable: true
+              items:
+                type: string
+                description: Maximum 100 account budget po numbers
+                allOf:
+                  - type: string
+                    description: The po number of the account budget
+            states:
+              description: List of states
+              type: array
+              nullable: true
+              items:
+                type: string
+                allOf:
+                  - type: string
+                    description: The state of the account budget, ARCHIVED or ENABLED
+    createFreeCreditSchema:
+      allOf:
+        - type: object
+          required:
+            - freeCreditId
+            - name
+            - amount
+          properties:
+            freeCreditId:
+              $ref: '#/components/schemas/freeCreditId'
+            name:
+              type: string
+              description: The name of the free credit
+              minLength: 1
+              maxLength: 128
+              nullable: false
+            startDate:
+              type: string
+              format: date
+              nullable: true
+              description: >-
+                The starting date for the free credit. This is the first day the
+                free credit is running (when enabled). This has to be today or in the future. Format: YYYY-MM-DD. When this
+                field is empty, It will be set to today's date.
+            endDate:
+              type: string
+              format: date
+              nullable: true
+              description: >-
+                The ending date for the free credit. This is the last (full) day the
+                free credit is running (when enabled). Format: YYYY-MM-DD. When this
+                field is empty, the credit will be active as long as the credit still has a balance.
+            amount:
+              type: object
+              description: The amount of free credit
+              required:
+                - amount
+                - currency
+              properties:
+                amount:
+                  $ref: '#/components/schemas/totalAmount'
+                currency:
+                  $ref: '#/components/schemas/currency'
+    updateFreeCreditSchema:
+      allOf:
+        - type: object
+          required:
+            - freeCreditId
+            - name
+            - state
+            - startDate
+            - amount
+          properties:
+            freeCreditId:
+              $ref: '#/components/schemas/freeCreditId'
+            name:
+              type: string
+              description: The name of the free credit
+              minLength: 1
+              maxLength: 128
+              nullable: false
+            startDate:
+              type: string
+              format: date
+              nullable: true
+              description: >-
+                The starting date for the free credit. This is the first day the
+                free credit is running (when enabled). This has to be today or in the future. Format: YYYY-MM-DD. When this
+                field is empty, It will be set to today's date.
+            endDate:
+              type: string
+              format: date
+              nullable: true
+              description: >-
+                The ending date for the free credit. This is the last (full) day the
+                free credit is running (when enabled). Format: YYYY-MM-DD. When this
+                field is empty, the credit will be active as long as the credit still has a balance.
+            amount:
+              type: object
+              description: The amount of free credit
+              required:
+                - amount
+                - currency
+              properties:
+                amount:
+                  $ref: '#/components/schemas/totalAmount'
+                currency:
+                  $ref: '#/components/schemas/currency'
+            state:
+              $ref: '#/components/schemas/stateEnum'
+    freeCreditResponse:
+      type: object
+      description: The resulting free credit
+      required:
+        - freeCreditId
+        - name
+        - spend
+        - amount
+        - startDate
+        - state
+      properties:
+        freeCreditId:
+          $ref: "#/components/schemas/freeCreditId"
+        name:
+          type: string
+          description: The name of the free credit
+          minLength: 1
+          maxLength: 128
+          nullable: false
+        amount:
+          type: object
+          description: Total amount of free credit
+          required:
+            - amount
+            - currency
+          properties:
+            amount:
+              $ref: '#/components/schemas/totalAmount'
+            currency:
+              $ref: '#/components/schemas/currency'
+        spend:
+          type: object
+          description: Total spend of free credit
+          required:
+            - amount
+            - currency
+          properties:
+            amount:
+              $ref: '#/components/schemas/amount'
+            currency:
+              $ref: '#/components/schemas/currency'
+        startDate:
+          $ref: '#/components/schemas/startDate'
+        endDate:
+          $ref: '#/components/schemas/endDate'
+        state:
+          $ref: '#/components/schemas/stateEnum'
+    campaignId:
+      type: string
+      description: The id of the campaign
+      nullable: false
+    currency:
+      type: string
+      default: EUR
+      nullable: false
+      description: The currency of amount
+      enum:
+        - EUR
+    amount:
+      type: number
+      description: The amount of total budget
+      nullable: false
+      minimum: 1
+      maximum: 100000
+    budgetAmount:
+      type: number
+      description: The amount of total budget
+      nullable: false
+      minimum: 100
+      maximum: 1000000
+    totalAmount:
+      type: number
+      description: The total amount of budget or credit
+      nullable: false
+      minimum: 100
+      maximum: 1000000
+    poNumber:
+      type: string
+      description: The po number of account budget
+      nullable: true
+    billingAdvertiserId:
+      type: string
+      description: The billing advertiser id of account budget
+      nullable: true
+    accountBudgetStateEnum:
+      type: string
+      description: The account budget state
+      nullable: false
+      default: ENABLED
+      enum:
+        - ENABLED
+        - ARCHIVED
+    stateEnum:
+      type: string
+      description: The accountBudget/freeCredit state
+      nullable: false
+      default: ENABLED
+      enum:
+        - ENABLED
+        - ARCHIVED
+    budgetModeEnum:
+      type: string
+      description: Budget mode
+      nullable: false
+      default: BASIC
+      enum:
+        - BASIC
+        - ADVANCED
+    accountBudgetId:
+      type: string
+      description: The id of the account budget
+      nullable: false
+    startDate:
+      type: string
+      format: date
+      nullable: false
+      description: >-
+        The starting date for the account budget. This is the first day the
+        account budget is running (when enabled) Format: YYYY-MM-DD
+    endDate:
+      type: string
+      format: date
+      nullable: false
+      description: >-
+        The ending date for the account budget. This is the last (full) day the
+        account budget is running (when enabled). Format: YYYY-MM-DD.
+    freeCreditId:
+      type: string
+      description: The id of the free credit as uuid
+      nullable: false
+    NotFoundError:
+      type: object
+      required:
+        - type
+        - title
+        - detail
+        - status
+        - host
+      properties:
+        type:
+          example: "/problems/not-found"
+          description: Type URI for this problem
+        title:
+          example: Not Found
+          description: Title describing the nature of the problem.
+        detail:
+          example: Requested object is not found.
+          description: Detailed error message describing in additional detail what caused the service to return this problem.
+        host:
+          description: Host identifier describing the server instance that reported the problem.
+        status:
+          example: 404
+          description: HTTP status returned from the endpoint causing the problem.
+    BadRequestError:
+      type: object
+      required:
+        - type
+        - title
+        - detail
+        - status
+        - host
+      properties:
+        type:
+          example: "/problems/bad-request"
+          description: Type URI for this problem
+        title:
+          example: Bad Request
+          description: Title describing the nature of the problem.
+        detail:
+          example: Error validating request. Consult the bol.com API documentation for more information.
+          description: Detailed error message describing in additional detail what caused the service to return this problem.
+        host:
+          description: Host identifier describing the server instance that reported the problem.
+        status:
+          example: 400
+          description: HTTP status returned from the endpoint causing the problem.
+    InternalServerError:
+      type: object
+      required:
+        - type
+        - title
+        - detail
+        - status
+        - host
+      properties:
+        type:
+          example: "/problems/downstream-server-error"
+          description: Type URI for this problem
+        title:
+          example: Downstream server error
+          description: Title describing the nature of the problem.
+        detail:
+          example: Internal downstream server error
+          description: Detailed error message describing in additional detail what caused the service to return this problem.
+        host:
+          description: Host identifier describing the server instance that reported the problem.
+        status:
+          example: 500
+          description: HTTP status returned from the endpoint causing the problem.
+
+  examples:
+    AccountBudgetResponseExample:
+      value:
+        accountBudgets:
+          success:
+            - index: 0
+              accountBudgetId: "3cc0fbbb-e22c-4882-86eb-2cdbff68bb28"
+              accountBudget:
+                accountBudgetId: "3cc0fbbb-e22c-4882-86eb-2cdbff68bb28"
+                spend:
+                  amount: 100
+                  currency: EUR
+                amount:
+                  amount: 250
+                  currency: EUR
+                poNumber: "100"
+                billingAdvertiserId: "100"
+                startDate: "2023-12-12"
+                endDate: "2023-12-15"
+          error:
+            - index: 1
+              violations:
+                - name: "INVALID_REQUEST_BODY"
+                  reason: "Request body contains invalid value(s). Please modify the input and resubmit the request."
+    ListCampaignsResponseExample:
+      value:
+        campaignBudgets:
+          - campaignId: "12345"
+            dailyBudget:
+              amount: 100
+              currency: EUR
+            totalBudget:
+              amount: 1000
+              currency: EUR
+            dailySpend:
+              amount: 10
+              currency: EUR
+            totalSpend:
+              amount: 100
+              currency: EUR
+    ListAccountBudgetResponseExample:
+      value:
+        accountBudgets:
+          - accountBudgetId: "3cc0fbbb-e22c-4882-86eb-2cdbff68bb28"
+            name: "budget name"
+            spend:
+              amount: 100
+              currency: EUR
+            amount:
+              amount: 250
+              currency: EUR
+            poNumber: "100"
+            billingAdvertiserId: "100"
+            startDate: "2023-12-12"
+            endDate: "2023-12-15"
+            state: "ENABLED"
+    FreeCreditResponseExample:
+      value:
+        freeCredits:
+          success:
+            - index: 0
+              freeCreditId: "3cc0fbbb-e22c-4882-86eb-2cdbff68bb28"
+              freeCredit:
+                freeCreditId: "3cc0fbbb-e22c-4882-86eb-2cdbff68bb28"
+                spend:
+                  amount: 100
+                  currency: EUR
+                amount:
+                  amount: 250
+                  currency: EUR
+                startDate: "2023-12-12"
+                endDate: "2023-12-15"
+          error:
+            - index: 1
+              violations:
+                - name: "INVALID_REQUEST_BODY"
+                  reason: "Request body contains invalid value(s). Please modify the input and resubmit the request."
+    ListFreeCreditResponseExample:
+      value:
+        freeCredits:
+          - freeCreditId: "3cc0fbbb-e22c-4882-86eb-2cdbff68bb28"
+            name: "free credit name"
+            spend:
+              amount: 100
+              currency: EUR
+            amount:
+              amount: 250
+              currency: EUR
+            startDate: "2023-12-12"
+            endDate: "2023-12-15"
+            state: "ENABLED"
+    ListBillingAdvertiserResponseExample:
+      value:
+        billingAdvertisers:
+          - advertiserId: "308"
+            name: "Billing Advertiser"

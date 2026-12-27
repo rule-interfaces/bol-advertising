@@ -1,0 +1,3364 @@
+openapi: 3.0.3
+info:
+  title: Sponsored products campaign management API
+  description: Sponsored products campaign management API
+  version: 11.0.0
+security:
+  - JWT: []
+servers:
+  - url: /advertiser/sponsored-products/campaign-management
+paths:
+  /campaigns:
+    post:
+      tags:
+        - campaigns
+      summary: Create list of campaigns of the advertiser
+      description: Creates list of campaigns of the advertiser
+      operationId: postCampaigns
+      requestBody:
+        $ref: '#/components/requestBodies/CreateCampaignsRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/CampaignResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      tags:
+        - campaigns
+      summary: Update list of campaigns of the advertiser
+      description: Update list of campaigns of the advertiser
+      operationId: updateCampaigns
+      requestBody:
+        $ref: '#/components/requestBodies/UpdateCampaignsRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/CampaignResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /campaigns/list:
+    post:
+      tags:
+        - campaigns
+      summary: Get pages of campaigns of the advertiser
+      description: Returns a list of campaigns of the advertiser. Each object in the response list represents a campaign object.
+      operationId: getCampaigns
+      requestBody:
+        $ref: '#/components/requestBodies/CampaignIdsFilterRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/ListCampaignsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /ad-groups:
+    post:
+      tags:
+        - ad groups
+      summary: Create list of ad groups of the advertiser
+      description: Creates list of ad groups of the advertiser
+      operationId: postAdGroups
+      requestBody:
+        $ref: '#/components/requestBodies/CreateAdGroupRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/AdGroupResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      tags:
+        - ad groups
+      summary: Update list of ad groups of the advertiser
+      description: Update list of ad groups of the advertiser
+      operationId: updateAdGroups
+      requestBody:
+        $ref: '#/components/requestBodies/UpdateAdGroupsRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/AdGroupResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /ad-groups/list:
+    post:
+      tags:
+        - ad groups
+      summary: Get pages of ad groups in a campaign of the advertiser
+      description: Returns a list of ad groups in a campaign of advertiser. Each object in the response list represents an adGroup object.
+      operationId: getAdGroups
+      requestBody:
+        $ref: '#/components/requestBodies/AdGroupIdsFilterRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/ListAdGroupsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /ads:
+    post:
+      tags:
+        - ads
+      summary: Create list of ads of the advertiser in an ad group
+      description: Create list of ads of the advertiser in an ad group
+      operationId: postAd
+      requestBody:
+        $ref: '#/components/requestBodies/CreateAdsRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/AdResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      tags:
+        - ads
+      summary: Update list of ads of the advertiser
+      description: Update list of ads of the advertiser
+      operationId: updateAds
+      requestBody:
+        $ref: '#/components/requestBodies/UpdateAdsRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/AdResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /ads/list:
+    post:
+      tags:
+        - ads
+      summary: Get pages of ads of the advertiser
+      description: Returns a list of campaigns of the advertiser. Each object in the response list represents an ad object.
+      operationId: getAds
+      requestBody:
+        $ref: '#/components/requestBodies/AdsFilterRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/ListAdsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /keywords:
+    post:
+      tags:
+        - keywords
+      summary: Create list of keywords of the advertiser in an ad group
+      description: Create list of keywords of the advertiser
+      operationId: postKeywords
+      requestBody:
+        $ref: '#/components/requestBodies/CreateKeywordsRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/KeywordResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      tags:
+        - keywords
+      summary: Update list of keywords of the advertiser in an ad group
+      description: Update list of keywords of the advertiser in an ad group
+      operationId: updateKeywords
+      requestBody:
+        $ref: '#/components/requestBodies/UpdateKeywordsRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/KeywordResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /keywords/list:
+    post:
+      tags:
+        - keywords
+      summary: Get pages of keywords of the advertiser in an ad group
+      description: Returns a list of keywords of the advertiser in an ad group. Each object in the response list represents a keyword object.
+      operationId: getKeywords
+      requestBody:
+        $ref: '#/components/requestBodies/KeywordFilterRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/ListKeywordsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /negative-keywords:
+    post:
+      tags:
+        - negative keywords
+      summary: Create list of negative keywords of the advertiser in an ad group
+      description: Create list of negative keywords of the advertiser
+      operationId: postNegativeKeywords
+      requestBody:
+        $ref: '#/components/requestBodies/CreateNegativeKeywordsRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/NegativeKeywordResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      tags:
+        - negative keywords
+      summary: Deletes negative keywords of the advertiser by keywordIds
+      description: Deletes negative keywords of the advertiser by keywordIds
+      operationId: deleteNegativeKeywordByIds
+      requestBody:
+        $ref: '#/components/requestBodies/DeleteNegativeKeywordsRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/NegativeKeywordResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /negative-keywords/list:
+    post:
+      tags:
+        - negative keywords
+      summary: Get pages of negative keywords of the advertiser in an ad group
+      description: Returns a list of pages negative keywords of the advertiser in an ad group. Each object in the response list represents a negative keyword object.
+      operationId: getNegativeKeywords
+      requestBody:
+        $ref: '#/components/requestBodies/NegativeKeywordIdsFilterRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/ListNegativeKeywordsResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /target-categories:
+    post:
+      tags:
+        - target categories
+      summary: Create list of target categories of the advertiser in an ad group
+      description: Create list of target categories of the advertiser
+      operationId: postTargetCategories
+      requestBody:
+        $ref: '#/components/requestBodies/CreateTargetCategoriesRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/TargetCategoryResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      tags:
+        - target categories
+      summary: Update list of target categories of the advertiser in an ad group
+      description: Update list of target categories of the advertiser in an ad group
+      operationId: updateTargetCategories
+      requestBody:
+        $ref: '#/components/requestBodies/UpdateTargetCategoriesRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/TargetCategoryResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /target-categories/list:
+    post:
+      tags:
+        - target categories
+      summary: Get pages of categories of the advertiser in an ad group
+      description: Returns a list of categories of the advertiser in an ad group. Each object in the response list represents a category object.
+      operationId: getCategories
+      requestBody:
+        $ref: '#/components/requestBodies/TargetCategoryIdsFilterRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/ListTargetCategoriesResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /negative-target-categories:
+    post:
+      tags:
+        - negative target categories
+      summary: Create list of negative target categories of the advertiser in an ad group
+      description: Create list of negative target categories of the advertiser
+      operationId: postNegativeTargetCategories
+      requestBody:
+        $ref: '#/components/requestBodies/CreateNegativeTargetCategoriesRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/NegativeTargetCategoryResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      tags:
+        - negative target categories
+      summary: Deletes negative target categories of the advertiser by negative-category-ids
+      description: Deletes negative target categories of the advertiser by negative-category-ids
+      operationId: deleteNegativeTargetCategoryByIds
+      requestBody:
+        $ref: '#/components/requestBodies/DeleteNegativeTargetCategoriesRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/NegativeTargetCategoryResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /negative-target-categories/list:
+    post:
+      tags:
+        - negative target categories
+      summary: Get pages of negative target categories of the advertiser in an ad group
+      description: Returns a list of pages negative target categories of the advertiser in an ad group. Each object in the response list represents a negative target category object.
+      operationId: getNegativeTargetCategories
+      requestBody:
+        $ref: '#/components/requestBodies/NegativeTargetCategoryIdsFilterRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/ListNegativeTargetCategoriesResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /target-products:
+    post:
+      tags:
+        - target products
+      summary: Create target product
+      description: Creates a target product
+      operationId: postTargetProduct
+      requestBody:
+        $ref: '#/components/requestBodies/CreateTargetProductRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/TargetProductResponse'
+        '400':
+          $ref: "#/components/responses/BadRequestError"
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: "#/components/responses/InternalServerError"
+    put:
+      tags:
+        - target products
+      summary: Update target product
+      description: Update target product
+      operationId: putTargetProduct
+      requestBody:
+        $ref: '#/components/requestBodies/UpdateTargetProductRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/TargetProductResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /target-products/list:
+    post:
+      tags:
+        - target products
+      summary: Get pages of target products of the advertiser
+      description: Returns a list of target products of the advertiser. Each object in the response list represents a target product object.
+      operationId: getTargetProduct
+      requestBody:
+        $ref: '#/components/requestBodies/TargetProductFilterRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/ListTargetProductResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /expressions:
+    post:
+      tags:
+        - expressions
+      summary: Create expression
+      description: Creates expression for a target product
+      operationId: postExpression
+      requestBody:
+        $ref: '#/components/requestBodies/CreateExpressionRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/ExpressionResponse'
+        '400':
+          $ref: "#/components/responses/BadRequestError"
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: "#/components/responses/InternalServerError"
+    delete:
+      tags:
+        - expressions
+      summary: Deletes expressions of the advertiser by expressionIds
+      description: Deletes expressions of the advertiser by expressionIds
+      operationId: deleteExpressionByIds
+      requestBody:
+        $ref: '#/components/requestBodies/DeleteExpressionsRequest'
+      responses:
+        '207':
+          $ref: '#/components/responses/ExpressionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+  /expressions/list:
+    post:
+      tags:
+        - expressions
+      summary: Get pages of expression of the advertiser
+      description: Returns a list of expressions of the advertiser. Each object in the response list represents an expression object of target product.
+      operationId: getExpression
+      requestBody:
+        $ref: '#/components/requestBodies/ExpressionFilterRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/ListExpressionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+components:
+  requestBodies:
+    CreateCampaignsRequest:
+      description: Create list of campaigns request body
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - campaigns
+            properties:
+              campaigns:
+                type: array
+                maxItems: 150
+                description: Maximum 150 items per request
+                items:
+                  type: object
+                  allOf:
+                    - $ref: '#/components/schemas/createCampaignSchema'
+          example:
+            campaigns:
+              - name: Campaign
+                startDate: 2025-10-21
+                endDate: 2025-12-31
+                dailyBudget:
+                  amount: 100
+                  currency: EUR
+                totalBudget:
+                  amount: 150
+                  currency: EUR
+                targetCountries: [ NL, BE ]
+                targetChannels: [ DESKTOP, MOBILE, TABLET, APP ]
+                campaignType: AUTO
+                acosTargetPercentage: 20
+                state: ENABLED
+    UpdateCampaignsRequest:
+      description: Update campaigns request body
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - campaigns
+            properties:
+              campaigns:
+                type: array
+                maxItems: 150
+                description: Maximum 150 items per request
+                items:
+                  type: object
+                  allOf:
+                    - type: object
+                      required:
+                        - campaignId
+                      properties:
+                        campaignId:
+                          $ref: '#/components/schemas/campaignId'
+                    - $ref: '#/components/schemas/updateCampaignSchema'
+            example:
+              campaigns:
+                - campaignId: "12345"
+                  name: Campaign
+                  startDate: 2025-11-21
+                  endDate: 2025-12-08
+                  dailyBudget:
+                    amount: 100
+                    currency: EUR
+                  totalBudget:
+                    amount: 150
+                    currency: EUR
+                  targetCountries: [ NL, BE ]
+                  targetChannels: [ DESKTOP, MOBILE, TABLET, APP ]
+                  acosTargetPercentage: 20
+                  state: ENABLED
+    CampaignIdsFilterRequest:
+      description: Filter by campaign ids
+      required: false
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/campaignIdsFilter'
+              - $ref: '#/components/schemas/AbstractFilterSchema'
+            example:
+              filter:
+                campaignIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                states:
+                  - "ENABLED"
+                  - "PAUSED"
+              page: 1
+              pageSize: 5
+    CreateAdGroupRequest:
+      description: Create adGroups request body
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - adGroups
+            properties:
+              adGroups:
+                type: array
+                maxItems: 150
+                description: Maximum 150 items per request
+                items:
+                  type: object
+                  allOf:
+                    - $ref: '#/components/schemas/createAdGroupSchema'
+            example:
+              adGroups:
+                - campaignId: "12345"
+                  name: AdGroup
+                  targetPages: [ SEARCH, PRODUCT, CATEGORY ]
+                  state: ENABLED
+    UpdateAdGroupsRequest:
+      description: Update adGroups request body
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - adGroups
+            properties:
+              adGroups:
+                type: array
+                maxItems: 150
+                description: Maximum 150 items per request
+                items:
+                  type: object
+                  allOf:
+                    - type: object
+                      required:
+                        - adGroupId
+                      properties:
+                        adGroupId:
+                          $ref: '#/components/schemas/adGroupId'
+                    - $ref: '#/components/schemas/adGroupSchema'
+            example:
+              adGroups:
+                - adGroupId: "12345"
+                  name: AdGroup
+                  state: ENABLED
+                  targetPages: [ SEARCH, PRODUCT, CATEGORY ]
+    AdGroupIdsFilterRequest:
+      description: Filter by ad group and parent ids request
+      required: false
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/adGroupIdsFilter'
+              - $ref: '#/components/schemas/AbstractFilterSchema'
+            example:
+              filter:
+                adGroupIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                campaignIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                states:
+                  - "ENABLED"
+                  - "PAUSED"
+              page: 1
+              pageSize: 5
+    CreateAdsRequest:
+      description: Create ads request body
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - ads
+            properties:
+              ads:
+                type: array
+                maxItems: 150
+                description: Maximum 150 items per request
+                items:
+                  type: object
+                  allOf:
+                    - $ref: '#/components/schemas/createAdSchema'
+            example:
+              ads:
+                - adGroupId: "12345"
+                  ean: "9875612981623"
+                  state: ENABLED
+    UpdateAdsRequest:
+      description: Update ads request body
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - ads
+            properties:
+              ads:
+                type: array
+                maxItems: 150
+                description: Maximum 150 items per request
+                items:
+                  type: object
+                  allOf:
+                    - type: object
+                      nullable: false
+                      required:
+                        - adId
+                      properties:
+                        adId:
+                          $ref: '#/components/schemas/adId'
+                    - $ref: '#/components/schemas/adSchema'
+            example:
+              ads:
+                - adId: "12345"
+                  state: ENABLED
+    AdsFilterRequest:
+      description: Filter by ad and parent ids
+      required: false
+      content:
+        application/json:
+          schema:
+            allOf:
+              - type: object
+                nullable: true
+                properties:
+                  filter:
+                    type: object
+                    nullable: true
+                    properties:
+                      adIds:
+                        type: array
+                        maxItems: 100
+                        nullable: true
+                        description: Maximum 100 ad ids
+                        items:
+                          type: string
+                      adGroupIds:
+                        type: array
+                        maxItems: 100
+                        nullable: true
+                        description: Maximum 100 ad group ids
+                        items:
+                          type: string
+                      campaignIds:
+                        type: array
+                        maxItems: 100
+                        nullable: true
+                        description: Maximum 100 campaign ids
+                        items:
+                          type: string
+                      states:
+                        type: array
+                        maxItems: 3
+                        nullable: true
+                        description: State of ad
+                        items:
+                          $ref: '#/components/schemas/AdStateEnum'
+              - $ref: '#/components/schemas/AbstractFilterSchema'
+            example:
+              filter:
+                adIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                adGroupIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                campaignIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                states: [ "ENABLED", "PAUSED" ]
+              page: 1
+              pageSize: 5
+    CreateKeywordsRequest:
+      description: Create keywords request body
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - keywords
+            properties:
+              keywords:
+                type: array
+                maxItems: 150
+                description: Maximum 150 items per request
+                items:
+                  allOf:
+                    - $ref: '#/components/schemas/createKeywordSchema'
+            example:
+              keywords:
+                - adGroupId: "12345"
+                  state: ENABLED
+                  keywordText: keyword
+                  matchType: EXACT
+                  bid:
+                    amount: 0.5
+                    currency: EUR
+    UpdateKeywordsRequest:
+      description: Update keywords request body
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - keywords
+            properties:
+              keywords:
+                type: array
+                maxItems: 150
+                description: Maximum 150 items per request
+                items:
+                  type: object
+                  allOf:
+                    - type: object
+                      required:
+                        - keywordId
+                        - bid
+                        - state
+                      properties:
+                        keywordId:
+                          $ref: '#/components/schemas/keywordId'
+                        bid:
+                          $ref: '#/components/schemas/bid'
+                        state:
+                          $ref: '#/components/schemas/KeywordStateEnum'
+                    - $ref: '#/components/schemas/keywordSchema'
+            example:
+              keywords:
+                - keywordId: "12345"
+                  state: ENABLED
+                  bid:
+                    amount: 0.5
+                    currency: EUR
+    KeywordFilterRequest:
+      description: Filter by keyword and parent ids
+      required: false
+      content:
+        application/json:
+          schema:
+            allOf:
+              - type: object
+                nullable: true
+                properties:
+                  filter:
+                    type: object
+                    nullable: true
+                    properties:
+                      keywordIds:
+                        type: array
+                        description: Maximum 100 keyword ids
+                        nullable: true
+                        maxItems: 100
+                        items:
+                          type: string
+                      adGroupIds:
+                        type: array
+                        maxItems: 100
+                        nullable: true
+                        description: Maximum 100 ad group ids
+                        items:
+                          type: string
+                      campaignIds:
+                        type: array
+                        maxItems: 100
+                        nullable: true
+                        description: Maximum 100 campaign ids
+                        items:
+                          type: string
+                      states:
+                        type: array
+                        maxItems: 3
+                        nullable: true
+                        description: State of keyword
+                        items:
+                          $ref: '#/components/schemas/KeywordStateEnum'
+                      state:
+                        $ref: '#/components/schemas/KeywordStateEnum'
+                        nullable: true
+              - $ref: '#/components/schemas/AbstractFilterSchema'
+            example:
+              filter:
+                keywordIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                adGroupIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                campaignIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                state: "ENABLED"
+                states: ["ENABLED", "PAUSED"]
+              page: 1
+              pageSize: 55
+    CreateNegativeKeywordsRequest:
+      description: Create negative keywords request body
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - negativeKeywords
+            properties:
+              negativeKeywords:
+                type: array
+                maxItems: 150
+                description: Maximum 150 items per request
+                items:
+                  allOf:
+                    - $ref: '#/components/schemas/createNegativeKeywordSchema'
+            example:
+              negativeKeywords:
+                - adGroupId: "12345"
+                  keywordText: keyword
+                  matchType: EXACT
+    DeleteNegativeKeywordsRequest:
+      description: Delete negative keywords request body
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - negativeKeywordIds
+            properties:
+              negativeKeywordIds:
+                type: array
+                maxItems: 150
+                description: Maximum 150 items per request
+                items:
+                  type: string
+                  allOf:
+                    - type: object
+                      nullable: false
+                      required:
+                        - negativeKeywordId
+                      properties:
+                        negativeKeywordId:
+                          $ref: '#/components/schemas/keywordId'
+            example:
+              negativeKeywordIds:
+                - "12345"
+                - "45345"
+                - "52345"
+    DeleteExpressionsRequest:
+      description: Delete expressions request body
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - expressionIds
+            properties:
+              expressionIds:
+                type: array
+                maxItems: 150
+                description: Maximum 150 items per request
+                items:
+                  type: string
+                  allOf:
+                    - type: object
+                      nullable: false
+                      required:
+                        - expressionId
+                      properties:
+                        expressionId:
+                          $ref: '#/components/schemas/expressionId'
+            example:
+              expressionIds:
+                - "12345"
+                - "45345"
+                - "52345"
+    NegativeKeywordIdsFilterRequest:
+      description: Filter by negative keyword and parent ids
+      required: false
+      content:
+        application/json:
+          schema:
+            allOf:
+              - type: object
+                properties:
+                  filter:
+                    type: object
+                    nullable: true
+                    properties:
+                      negativeKeywordIds:
+                        type: array
+                        description: Maximum 100 negative keyword ids
+                        nullable: true
+                        maxItems: 100
+                        items:
+                          type: string
+                      adGroupIds:
+                        type: array
+                        maxItems: 100
+                        nullable: true
+                        description: Maximum 100 ad group ids
+                        items:
+                          type: string
+                      campaignIds:
+                        type: array
+                        maxItems: 100
+                        nullable: true
+                        description: Maximum 100 campaign ids
+                        items:
+                          type: string
+              - $ref: '#/components/schemas/AbstractFilterSchema'
+            example:
+              filter:
+                negativeKeywordIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                adGroupIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                campaignIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+              page: 1
+              pageSize: 55
+    CreateTargetCategoriesRequest:
+      description: Create target categories request body
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - targetCategories
+            properties:
+              targetCategories:
+                type: array
+                maxItems: 150
+                description: Maximum 150 items per request
+                items:
+                  allOf:
+                    - $ref: '#/components/schemas/createTargetCategorySchema'
+            example:
+              targetCategories:
+                - adGroupId: "12345"
+                  state: ENABLED
+                  categoryId: "123"
+                  bid:
+                    amount: 0.5
+                    currency: EUR
+    UpdateTargetCategoriesRequest:
+      description: Update target categories request body
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - targetCategories
+            properties:
+              targetCategories:
+                type: array
+                maxItems: 150
+                description: Maximum 150 items per request
+                items:
+                  type: object
+                  allOf:
+                    - type: object
+                      required:
+                        - targetCategoryId
+                        - bid
+                        - state
+                      properties:
+                        targetCategoryId:
+                          $ref: '#/components/schemas/targetCategoryId'
+                        bid:
+                          $ref: '#/components/schemas/bid'
+                        state:
+                          $ref: '#/components/schemas/TargetCategoryStateEnum'
+                    - $ref: '#/components/schemas/categorySchema'
+            example:
+              targetCategories:
+                - targetCategoryId: "12345"
+                  categoryId: "12345"
+                  state: ENABLED
+                  bid:
+                    amount: 0.5
+                    currency: EUR
+    TargetCategoryIdsFilterRequest:
+      description: Filter by target category and parent ids
+      required: false
+      content:
+        application/json:
+          schema:
+            allOf:
+              - type: object
+                nullable: true
+                properties:
+                  filter:
+                    type: object
+                    nullable: true
+                    properties:
+                      targetCategoryIds:
+                        type: array
+                        nullable: true
+                        description: Maximum 100 target category ids
+                        maxItems: 100
+                        items:
+                          type: string
+                      adGroupIds:
+                        type: array
+                        maxItems: 100
+                        nullable: true
+                        description: Maximum 100 ad group ids
+                        items:
+                          type: string
+                      campaignIds:
+                        type: array
+                        maxItems: 100
+                        nullable: true
+                        description: Maximum 100 campaign ids
+                        items:
+                          type: string
+                      states:
+                        type: array
+                        maxItems: 3
+                        nullable: true
+                        description: State of target category
+                        items:
+                          $ref: '#/components/schemas/TargetCategoryStateEnum'
+              - $ref: '#/components/schemas/AbstractFilterSchema'
+            example:
+              filter:
+                targetCategoryIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                adGroupIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                campaignIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                states:
+                  - "ENABLED"
+                  - "PAUSED"
+              page: 1
+              pageSize: 55
+    CreateNegativeTargetCategoriesRequest:
+      description: Create negative target categories request body
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - negativeTargetCategories
+            properties:
+              negativeTargetCategories:
+                type: array
+                maxItems: 150
+                description: Maximum 150 items per request
+                items:
+                  allOf:
+                    - $ref: '#/components/schemas/createNegativeTargetCategorySchema'
+            example:
+              negativeTargetCategories:
+                - adGroupId: "12345"
+                  categoryId: "123"
+    DeleteNegativeTargetCategoriesRequest:
+      description: Delete negative target categories request body
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - negativeTargetCategoryIds
+            properties:
+              negativeTargetCategoryIds:
+                type: array
+                maxItems: 150
+                description: Maximum 150 items per request
+                items:
+                  type: string
+                  allOf:
+                    - type: object
+                      nullable: false
+                      required:
+                        - negativeTargetCategoryId
+                      properties:
+                        negativeTargetCategoryId:
+                          $ref: '#/components/schemas/negativeTargetCategoryId'
+            example:
+              negativeTargetCategoryIds:
+                - "12345"
+                - "45345"
+                - "52345"
+    NegativeTargetCategoryIdsFilterRequest:
+      description: Filter by negative target category and parent ids
+      required: false
+      content:
+        application/json:
+          schema:
+            allOf:
+              - type: object
+                properties:
+                  filter:
+                    type: object
+                    nullable: true
+                    properties:
+                      negativeTargetCategoryIds:
+                        type: array
+                        nullable: true
+                        description: Maximum 100 negative target category ids
+                        maxItems: 100
+                        items:
+                          type: string
+                      adGroupIds:
+                        type: array
+                        maxItems: 100
+                        nullable: true
+                        description: Maximum 100 ad group ids
+                        items:
+                          type: string
+                      campaignIds:
+                        type: array
+                        maxItems: 100
+                        nullable: true
+                        description: Maximum 100 campaign ids
+                        items:
+                          type: string
+              - $ref: '#/components/schemas/AbstractFilterSchema'
+            example:
+              filter:
+                negativeTargetCategoryIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                adGroupIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                campaignIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+              page: 1
+              pageSize: 55
+    CreateTargetProductRequest:
+      description: Create list of target products request body
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - targetProducts
+            properties:
+              targetProducts:
+                type: array
+                maxItems: 150
+                description: Maximum 150 items per request
+                items:
+                  type: object
+                  allOf:
+                    - $ref: '#/components/schemas/createTargetProductSchema'
+          example:
+            targetProducts:
+              - adGroupId: "101"
+                bid:
+                  amount: 50
+                  currency: EUR
+                state: ENABLED
+    CreateExpressionRequest:
+      description: Create list of expressions request body
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - expressions
+            properties:
+              expressions:
+                type: array
+                maxItems: 150
+                description: Maximum 150 items per request
+                items:
+                  type: object
+                  allOf:
+                    - $ref: '#/components/schemas/createExpressionSchema'
+          example:
+            expressions:
+              - targetProductId: "101"
+                type: "TARGET_CATEGORY"
+                value: "2010"
+    UpdateTargetProductRequest:
+      description: Update list of target products request body
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - targetProducts
+            properties:
+              targetProducts:
+                type: array
+                maxItems: 150
+                description: Maximum 150 items per request
+                items:
+                  type: object
+                  allOf:
+                    - $ref: '#/components/schemas/updateTargetProductSchema'
+          example:
+            targetProducts:
+              - targetProductId: "101"
+                bid:
+                  amount: 50
+                  currency: EUR
+                state: ENABLED
+    TargetProductFilterRequest:
+      description: Filter by target product and parent ids
+      required: false
+      content:
+        application/json:
+          schema:
+            allOf:
+              - type: object
+                nullable: true
+                properties:
+                  filter:
+                    type: object
+                    nullable: true
+                    properties:
+                      targetProductIds:
+                        type: array
+                        nullable: true
+                        maxItems: 100
+                        description: Maximum 100 target product ids
+                        items:
+                          type: string
+                      adGroupIds:
+                        type: array
+                        maxItems: 100
+                        nullable: true
+                        items:
+                          type: string
+                          description: Maximum 100 ad group ids
+                      campaignIds:
+                        type: array
+                        maxItems: 100
+                        nullable: true
+                        items:
+                          type: string
+                          description: Maximum 100 campaign ids
+                      states:
+                        type: array
+                        maxItems: 3
+                        nullable: true
+                        description: State of target product
+                        items:
+                          $ref: '#/components/schemas/TargetProductStateEnum'
+              - $ref: '#/components/schemas/AbstractFilterSchema'
+            example:
+              filter:
+                targetProductIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                adGroupIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                campaignIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                states:
+                  - "ENABLED"
+                  - "PAUSED"
+              page: 1
+              pageSize: 55
+    ExpressionFilterRequest:
+      description: Filter by expression and parent ids
+      required: false
+      content:
+        application/json:
+          schema:
+            allOf:
+              - type: object
+                nullable: true
+                properties:
+                  filter:
+                    type: object
+                    nullable: true
+                    properties:
+                      targetProductIds:
+                        type: array
+                        nullable: true
+                        maxItems: 100
+                        description: Maximum 100 target product ids
+                        items:
+                          type: string
+                      expressionIds:
+                        type: array
+                        nullable: true
+                        maxItems: 100
+                        description: Maximum 100 expression ids
+                        items:
+                          type: string
+                      adGroupIds:
+                        type: array
+                        maxItems: 100
+                        nullable: true
+                        items:
+                          type: string
+                          description: Maximum 100 ad group ids
+                      campaignIds:
+                        type: array
+                        maxItems: 100
+                        nullable: true
+                        items:
+                          type: string
+                          description: Maximum 100 campaign ids
+              - $ref: '#/components/schemas/AbstractFilterSchema'
+            example:
+              filter:
+                expressionIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                targetProductIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                adGroupIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+                campaignIds:
+                  - "12345"
+                  - "45345"
+                  - "52345"
+              page: 1
+              pageSize: 55
+  responses:
+    CampaignResponse:
+      description: Multi status campaign bulk operation response with success and error arrays
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - campaigns
+            properties:
+              campaigns:
+                type: object
+                properties:
+                  success:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/CampaignSuccess'
+                  error:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              $ref: '#/components/examples/CampaignResponseExample'
+    AdGroupResponse:
+      description: Multi status ad group bulk operation response with success and error arrays
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - adGroups
+            properties:
+              adGroups:
+                type: object
+                properties:
+                  success:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AdGroupSuccess'
+                  error:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              $ref: '#/components/examples/AdGroupResponseExample'
+    AdResponse:
+      description: Multi status ad bulk operation response with success and error arrays
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - ads
+            properties:
+              ads:
+                type: object
+                properties:
+                  success:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AdSuccess'
+                  error:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              $ref: '#/components/examples/AdResponseExample'
+    KeywordResponse:
+      description: Multi status keyword bulk operation response with success and error arrays
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - keywords
+            properties:
+              keywords:
+                type: object
+                properties:
+                  success:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/KeywordSuccess'
+                  error:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              $ref: '#/components/examples/KeywordResponseExample'
+    NegativeKeywordResponse:
+      description: Multi status negative keyword bulk operation response with success and error arrays
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - negativeKeywords
+            properties:
+              negativeKeywords:
+                type: object
+                properties:
+                  success:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/NegativeKeywordSuccess'
+                  error:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              $ref: '#/components/examples/NegativeKeywordResponseExample'
+    TargetCategoryResponse:
+      description: Multi status target category bulk operation response with success and error arrays
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - targetCategories
+            properties:
+              targetCategories:
+                type: object
+                properties:
+                  success:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TargetCategorySuccess'
+                  error:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              $ref: '#/components/examples/TargetCategoryResponseExample'
+    NegativeTargetCategoryResponse:
+      description: Multi status negative target category bulk operation response with success and error arrays
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - negativeTargetCategories
+            properties:
+              negativeTargetCategories:
+                type: object
+                properties:
+                  success:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/NegativeTargetCategorySuccess'
+                  error:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              $ref: '#/components/examples/NegativeTargetCategoryResponseExample'
+    ListCampaignsResponse:
+      description: Campaigns of the advertiser.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - campaigns
+            properties:
+              campaigns:
+                type: array
+                minItems: 0
+                items:
+                  type: object
+                  allOf:
+                    - $ref: '#/components/schemas/listCampaignResponse'
+          examples:
+            example:
+              $ref: '#/components/examples/ListCampaignsResponseExample'
+    ListAdGroupsResponse:
+      description: adGroups of the advertiser.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - adGroups
+            properties:
+              adGroups:
+                type: array
+                minItems: 0
+                items:
+                  type: object
+                  allOf:
+                    - $ref: '#/components/schemas/adGroupResponse'
+          examples:
+            example:
+              $ref: '#/components/examples/ListAdGroupsResponseExample'
+    ListAdsResponse:
+      description: ads of the advertiser.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - ads
+            properties:
+              ads:
+                type: array
+                minItems: 0
+                items:
+                  type: object
+                  allOf:
+                    - $ref: '#/components/schemas/adResponse'
+          examples:
+            example:
+              $ref: '#/components/examples/ListAdsResponseExample'
+    ListKeywordsResponse:
+      description: keywords of the advertiser.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - keywords
+            properties:
+              keywords:
+                type: array
+                minItems: 0
+                items:
+                  type: object
+                  allOf:
+                    - $ref: '#/components/schemas/keywordResponse'
+          examples:
+            example:
+              $ref: '#/components/examples/ListKeywordsResponseExample'
+    ListNegativeKeywordsResponse:
+      description: negative keywords of the advertiser.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - negativeKeywords
+            properties:
+              negativeKeywords:
+                type: array
+                minItems: 0
+                items:
+                  type: object
+                  allOf:
+                    - $ref: '#/components/schemas/negativeKeywordResponse'
+          examples:
+            example:
+              $ref: '#/components/examples/ListNegativeKeywordsResponseExample'
+    ListTargetCategoriesResponse:
+      description: target categories of the advertiser.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - targetCategories
+            properties:
+              targetCategories:
+                type: array
+                minItems: 0
+                items:
+                  type: object
+                  allOf:
+                    - $ref: '#/components/schemas/targetCategoryResponse'
+          examples:
+            example:
+              $ref: '#/components/examples/ListTargetCategoriesResponseExample'
+    ListNegativeTargetCategoriesResponse:
+      description: negative target categories of the advertiser.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - negativeTargetCategories
+            properties:
+              negativeTargetCategories:
+                type: array
+                minItems: 0
+                items:
+                  type: object
+                  allOf:
+                    - $ref: '#/components/schemas/negativeTargetCategoryResponse'
+          examples:
+            example:
+              $ref: '#/components/examples/ListNegativeTargetCategoriesResponseExample'
+    ListTargetProductResponse:
+      description: Targeting products of the advertiser.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - targetProducts
+            properties:
+              targetProducts:
+                type: array
+                minItems: 0
+                items:
+                  type: object
+                  allOf:
+                    - $ref: '#/components/schemas/targetProductResponse'
+          examples:
+            example:
+              $ref: '#/components/examples/ListTargetProductResponseExample'
+    ListExpressionResponse:
+      description: 'Expressions of the advertiser.'
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - expressions
+            properties:
+              expressions:
+                type: array
+                items:
+                  type: object
+                  minItems: 0
+                  allOf:
+                    - $ref: '#/components/schemas/expressionResponse'
+                    - type: object
+                      properties:
+                        targetProductId:
+                          $ref: '#/components/schemas/targetProductId'
+                    - type: object
+                      properties:
+                        adGroupId:
+                          $ref: '#/components/schemas/adGroupId'
+                    - type: object
+                      properties:
+                        campaignId:
+                          $ref: '#/components/schemas/campaignId'
+          examples:
+            example:
+              $ref: '#/components/examples/ListExpressionResponseExample'
+    TargetProductResponse:
+      description: Multi status target product bulk operation response with success and error arrays.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - targetProducts
+            properties:
+              targetProducts:
+                type: object
+                properties:
+                  success:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TargetProductSuccess'
+                  error:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              $ref: '#/components/examples/TargetProductResponseExample'
+    ExpressionResponse:
+      description: Multi status expression bulk operation response with success and error arrays.
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - expressions
+            properties:
+              expressions:
+                type: object
+                properties:
+                  success:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ExpressionSuccess'
+                  error:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Error'
+          examples:
+            example:
+              $ref: '#/components/examples/ExpressionResponseExample'
+    InternalServerError:
+      description: Server error, An unexpected condition was encountered.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/InternalServerError'
+    BadRequestError:
+      description: Bad Request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BadRequestError'
+    NotFoundError:
+      description: Not Found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/NotFoundError'
+    UnauthorizedError:
+      description: Missing or invalid access token or advertiser is not allowed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/UnauthorizedError'
+  schemas:
+    CampaignStateEnum:
+      type: string
+      description: The campaign state
+      nullable: false
+      default: ENABLED
+      enum:
+        - ENABLED
+        - ARCHIVED
+        - PAUSED
+    CampaignConstraintEnum:
+      type: string
+      description: The campaign constraint enum
+      enum:
+        - OUT_OF_TOTAL_BUDGET
+        - OUT_OF_DAILY_BUDGET
+        - PENDING_START_DATE
+        - ENDED
+        - OUT_OF_ACCOUNT_BUDGET
+        - NO_ACTIVE_ACCOUNT_BUDGET
+        - PENDING_BUDGET_VALIDATION
+        - ADVERTISER_IS_INACTIVE
+    CampaignConstraint:
+      type: array
+      description: The campaign constraints
+      nullable: false
+      items:
+        $ref: '#/components/schemas/CampaignConstraintEnum'
+    BasicCampaignConstraint:
+      description: The basic campaign constraints
+      type: object
+      properties:
+        reason:
+          type: string
+          $ref: '#/components/schemas/CampaignConstraintEnum'
+        creationDateTime:
+          type: string
+    AdConstraintEnum:
+      type: string
+      description: The ad constraint enum
+      enum:
+        - BLOCKLISTED
+    AdConstraintReasonEnum:
+      type: string
+      description: The ad constraint reason enum
+      enum:
+        - BLOCKLISTED
+        - NOT_BEST_OFFER
+    AdConstraint:
+      type: array
+      description: The ad constraints
+      nullable: false
+      items:
+        $ref: '#/components/schemas/AdConstraintEnum'
+    BasicAdConstraint:
+      description: The basic ad constraints
+      type: object
+      properties:
+        reason:
+          type: string
+          $ref: '#/components/schemas/AdConstraintReasonEnum'
+        country:
+          type: string
+          $ref: '#/components/schemas/CountryEnum'
+        creationDateTime:
+          type: string
+    CountryEnum:
+      type: string
+      description: The country enum
+      enum:
+        - NL
+        - BE
+    KeywordConstraintEnum:
+      type: string
+      description: The keyword constraint enum
+      enum:
+        - MINIMUM_BID_RESTRICTION
+    KeywordConstraint:
+      type: array
+      description: The keyword constraints
+      nullable: false
+      items:
+        $ref: '#/components/schemas/KeywordConstraintEnum'
+    CategoryConstraintEnum:
+      type: string
+      description: The category constraint enum
+      enum:
+        - MINIMUM_BID_RESTRICTION
+    CategoryConstraint:
+      type: array
+      description: The category constraints
+      nullable: false
+      items:
+        $ref: '#/components/schemas/CategoryConstraintEnum'
+    CreateCampaignStateEnum:
+      type: string
+      description: The campaign state in creation
+      nullable: false
+      default: ENABLED
+      enum:
+        - ENABLED
+        - PAUSED
+    AdGroupStateEnum:
+      type: string
+      description: The adGroup state
+      nullable: false
+      default: ENABLED
+      enum:
+        - ENABLED
+        - ARCHIVED
+        - PAUSED
+    CreateAdGroupStateEnum:
+      type: string
+      description: The adGroup state in creation
+      nullable: false
+      default: ENABLED
+      enum:
+        - ENABLED
+        - PAUSED
+    AdStateEnum:
+      type: string
+      description: The ad state
+      nullable: false
+      default: ENABLED
+      enum:
+        - ENABLED
+        - ARCHIVED
+        - PAUSED
+    CreateAdStateEnum:
+      type: string
+      description: The ad state in creation
+      nullable: false
+      default: ENABLED
+      enum:
+        - ENABLED
+        - PAUSED
+    TargetCategoryStateEnum:
+      type: string
+      description: The target category state
+      nullable: false
+      default: ENABLED
+      enum:
+        - ENABLED
+        - ARCHIVED
+        - PAUSED
+    CreateTargetCategoryStateEnum:
+      type: string
+      description: The target category state in creation
+      nullable: false
+      default: ENABLED
+      enum:
+        - ENABLED
+        - PAUSED
+    KeywordStateEnum:
+      type: string
+      description: The keyword state
+      nullable: false
+      default: ENABLED
+      enum:
+        - ENABLED
+        - ARCHIVED
+        - PAUSED
+    CreateKeywordStateEnum:
+      type: string
+      description: The keyword state in creation
+      nullable: false
+      default: ENABLED
+      enum:
+        - ENABLED
+        - PAUSED
+    TargetCountriesEnum:
+      type: string
+      description: The campaign target countries
+      nullable: false
+      enum:
+        - NL
+        - BE
+    ChannelsEnum:
+      type: string
+      nullable: false
+      enum:
+        - DESKTOP
+        - MOBILE
+        - TABLET
+        - APP
+    CampaignTypeEnum:
+      type: string
+      nullable: false
+      enum:
+        - AUTO
+        - MANUAL
+    TargetPagesEnum:
+      type: string
+      nullable: false
+      enum:
+        - SEARCH
+        - PRODUCT
+        - CATEGORY
+    KeywordMatchTypeEnum:
+      type: string
+      nullable: false
+      default: EXACT
+      enum:
+        - EXACT
+        - PHRASE
+    AbstractCampaignSchema:
+      type: object
+      required: #this field should be added along with the children
+        - name
+        - startDate
+        - targetCountries
+        - targetChannels
+        - campaignType
+        - state
+      properties:
+        name:
+          type: string
+          description: The name of the campaign
+          minLength: 1
+          maxLength: 128
+          nullable: false
+        startDate:
+          type: string
+          format: date
+          nullable: false
+          description: >-
+            The starting date for the campaign. This is the first day the
+            campaign is running (when enabled) Format: YYYY-MM-DD
+        endDate:
+          type: string
+          format: date
+          nullable: true
+          description: >-
+            The ending date for the campaign. This is the last (full) day the
+            campaign is running (when enabled). Format: YYYY-MM-DD. When this 
+            field is empty, the campaign will keep running.
+        dailyBudget:
+          type: object
+          description: Daily budget of the campaign
+          nullable: true
+          allOf:
+            - type: object
+              required:
+                - amount
+                - currency
+              allOf:
+                - type: object
+                  properties:
+                    amount:
+                      type: number
+                      description: The amount of daily budget
+                      nullable: false
+                      minimum: 1
+                      maximum: 100000
+                    currency:
+                      $ref: '#/components/schemas/currency'
+        totalBudget:
+          type: object
+          description: Total budget of the campaign
+          nullable: true
+          allOf:
+            - type: object
+              required:
+                - amount
+                - currency
+              properties:
+                amount:
+                  type: number
+                  description: The amount of total budget
+                  nullable: false
+                  minimum: 1
+                  maximum: 100000
+                currency:
+                  $ref: '#/components/schemas/currency'
+        targetCountries:
+          type: array
+          description: The target countries of the campaign
+          nullable: false
+          items:
+            $ref: '#/components/schemas/TargetCountriesEnum'
+        targetChannels:
+          type: array
+          description: The channels of the campaign
+          nullable: false
+          items:
+            $ref: '#/components/schemas/ChannelsEnum'
+        acosTargetPercentage:
+          type: number
+          nullable: true
+          description: The target percentage on bidding
+          minimum: 1
+          maximum: 100
+    AbstractFilterSchema:
+      type: object
+      nullable: true
+      properties:
+        page:
+          $ref: '#/components/schemas/page'
+        pageSize:
+          $ref: '#/components/schemas/pageSize'
+    adGroupIdsFilter:
+      type: object
+      nullable: true
+      properties:
+        filter:
+          type: object
+          nullable: true
+          properties:
+            adGroupIds:
+              type: array
+              maxItems: 100
+              nullable: true
+              description: Maximum 100 ad group ids
+              items:
+                type: string
+            campaignIds:
+              type: array
+              maxItems: 100
+              nullable: true
+              description: Maximum 100 campaign ids
+              items:
+                type: string
+            states:
+              type: array
+              maxItems: 3
+              nullable: true
+              description: State of ad group
+              items:
+                $ref: '#/components/schemas/AdGroupStateEnum'
+    campaignIdsFilter:
+      type: object
+      nullable: true
+      properties:
+        filter:
+          type: object
+          nullable: true
+          properties:
+            campaignIds:
+              type: array
+              maxItems: 100
+              nullable: true
+              description: Maximum 100 campaign ids
+              items:
+                type: string
+            states:
+              type: array
+              maxItems: 3
+              nullable: true
+              description: State of campaign
+              items:
+                $ref: '#/components/schemas/CampaignStateEnum'
+    campaignId:
+      type: string
+      description: The id of the campaign
+      nullable: false
+    currency:
+      type: string
+      description: The currency of amount
+      nullable: false
+      default: EUR
+      enum:
+        - EUR
+    createCampaignSchema:
+      allOf:
+        - $ref: '#/components/schemas/AbstractCampaignSchema'
+        - type: object
+          required:
+            - campaignType
+            - state
+          properties:
+            campaignType:
+              $ref: '#/components/schemas/CampaignTypeEnum'
+            state:
+              $ref: '#/components/schemas/CreateCampaignStateEnum'
+    updateCampaignSchema:
+      allOf:
+        - $ref: '#/components/schemas/AbstractCampaignSchema'
+        - type: object
+          required:
+            - state
+          properties:
+            state:
+              $ref: '#/components/schemas/CampaignStateEnum'
+    listCampaignSchema:
+      allOf:
+        - $ref: '#/components/schemas/AbstractCampaignSchema'
+        - type: object
+          required:
+            - campaignType
+            - state
+          properties:
+            campaignType:
+              $ref: '#/components/schemas/CampaignTypeEnum'
+            state:
+              $ref: '#/components/schemas/CampaignStateEnum'
+    AbstractAdGroupSchema: # A holder for common adGroup properties except 'state' property
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          maxLength: 128
+          minLength: 1
+          type: string
+          description: The name of the adGroup
+          nullable: false
+        targetPages:
+          type: array
+          description: The target pages of the adGroup
+          nullable: true
+          items:
+            $ref: '#/components/schemas/TargetPagesEnum'
+    createAdGroupSchema:
+      allOf:
+        - $ref: '#/components/schemas/AbstractAdGroupSchema'
+        - type: object
+          required:
+            - campaignId
+            - state
+          properties:
+            campaignId:
+              $ref: '#/components/schemas/campaignId'
+            state:
+              $ref: '#/components/schemas/CreateAdGroupStateEnum'
+    adGroupSchema:
+      allOf:
+        - $ref: '#/components/schemas/AbstractAdGroupSchema'
+        - type: object
+          required:
+            - state
+          properties:
+            state:
+              $ref: '#/components/schemas/AdGroupStateEnum'
+    adGroupId:
+      type: string
+      nullable: false
+      description: The id of the adGroup
+    page:
+      type: integer
+      description: if supplied only return entities in the given page
+      nullable: true
+      minimum: 1
+      default: 1
+    pageSize:
+      type: integer
+      description: if supplied only return number of entities of the specified page size
+      nullable: true
+      minimum: 1
+      maximum: 100
+      default: 50
+    createAdSchema:
+      allOf:
+        - type: object
+          required:
+            - adGroupId
+            - ean
+            - state
+          properties:
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+            ean:
+              $ref: '#/components/schemas/ean'
+            state:
+              $ref: '#/components/schemas/CreateAdStateEnum'
+    adId:
+      type: string
+      description: The id of the ad
+      nullable: false
+    ean:
+      type: string
+      description: The ean of the product
+      nullable: false
+    adSchema:
+      required:
+        - state
+      allOf:
+        - type: object
+          properties:
+            state:
+              $ref: '#/components/schemas/AdStateEnum'
+    AbstractKeywordSchema:
+      type: object
+      required:
+        - keywordText
+      properties:
+        keywordText:
+          type: string
+          nullable: false
+          description: The text of the keyword
+          minLength: 1
+          maxLength: 75
+    createKeywordSchema:
+      required:
+        - adGroupId
+        - bid
+        - state
+        - matchType
+      allOf:
+        - $ref: '#/components/schemas/AbstractKeywordSchema'
+        - type: object
+          properties:
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+            bid:
+              $ref: '#/components/schemas/bid'
+            state:
+              $ref: '#/components/schemas/CreateKeywordStateEnum'
+            matchType:
+              $ref: '#/components/schemas/KeywordMatchTypeEnum'
+    createNegativeKeywordSchema:
+      required:
+        - adGroupId
+        - matchType
+      allOf:
+        - $ref: '#/components/schemas/AbstractKeywordSchema'
+        - type: object
+          properties:
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+            matchType:
+              $ref: '#/components/schemas/KeywordMatchTypeEnum'
+    keywordSchema:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/AbstractKeywordSchema'
+    keywordId:
+      type: string
+      description: The id of the keyword
+      nullable: false
+    negativeKeywordId:
+      type: string
+      nullable: false
+      description: The id of the negative keyword
+    AbstractTargetCategorySchema:
+      type: object
+      required:
+        - categoryId
+      properties:
+        categoryId:
+          $ref: '#/components/schemas/categoryId'
+    createTargetCategorySchema:
+      allOf:
+        - $ref: '#/components/schemas/AbstractTargetCategorySchema'
+        - type: object
+          required:
+            - adGroupId
+            - bid
+            - state
+          properties:
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+            bid:
+              $ref: '#/components/schemas/bid'
+            state:
+              $ref: '#/components/schemas/CreateTargetCategoryStateEnum'
+    createNegativeTargetCategorySchema:
+      allOf:
+        - $ref: '#/components/schemas/AbstractTargetCategorySchema'
+        - type: object
+          required:
+            - adGroupId
+          properties:
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+    categorySchema:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/AbstractTargetCategorySchema'
+    categoryId:
+      type: string
+      description: The id of the Bol.com product category
+      nullable: false
+    targetCategoryId:
+      type: string
+      description: The id of the target category
+      nullable: false
+    negativeTargetCategoryId:
+      type: string
+      description: The id of the negative target category
+      nullable: false
+    bid:
+      type: object
+      description: The bidding value
+      nullable: false
+      allOf:
+        - type : object
+          required:
+            - amount
+            - currency
+          properties:
+            amount:
+              type: number
+              nullable: false
+              description: The bid amount
+              maximum: 100
+              minimum: 0.01
+            currency:
+              $ref: '#/components/schemas/currency'
+    campaignResponse:
+      type: object
+      description: The resulting campaign
+      required:
+        - campaignId
+        - constraints
+        - campaignConstraints
+      allOf:
+        - type: object
+          properties:
+            campaignId:
+              $ref: '#/components/schemas/campaignId'
+        - $ref: '#/components/schemas/createCampaignSchema'
+        - type: object
+          properties:
+            constraints:
+              $ref: '#/components/schemas/CampaignConstraint'
+            campaignConstraints:
+              type: array
+              minItems: 0
+              items:
+                type: object
+                allOf:
+                  - $ref: '#/components/schemas/BasicCampaignConstraint'
+    listCampaignResponse:
+      type: object
+      description: The resulting campaign
+      required:
+        - campaignId
+        - constraints
+        - campaignConstraints
+      allOf:
+        - type: object
+          properties:
+            campaignId:
+              $ref: '#/components/schemas/campaignId'
+        - $ref: '#/components/schemas/listCampaignSchema'
+        - type: object
+          properties:
+            constraints:
+              $ref: '#/components/schemas/CampaignConstraint'
+            campaignConstraints:
+              type: array
+              minItems: 0
+              items:
+                type: object
+                allOf:
+                  - $ref: '#/components/schemas/BasicCampaignConstraint'
+    adGroupResponse:
+      description: The resulting ad group
+      allOf:
+        - type: object
+          required:
+            - adGroupId
+            - campaignId
+          properties:
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+            campaignId:
+              $ref: '#/components/schemas/campaignId'
+        - $ref: '#/components/schemas/adGroupSchema'
+    adResponse:
+      description: The resulting ad
+      allOf:
+        - type: object
+          required:
+            - adId
+            - campaignId
+            - adGroupId
+            - ean
+            - state
+            - constraints
+            - adConstraints
+          properties:
+            adId:
+              $ref: '#/components/schemas/adId'
+            campaignId:
+              $ref: '#/components/schemas/campaignId'
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+            ean:
+              $ref: '#/components/schemas/ean'
+            state:
+              $ref: '#/components/schemas/AdStateEnum'
+            constraints:
+              $ref: '#/components/schemas/AdConstraint'
+            adConstraints:
+              type: array
+              minItems: 0
+              items:
+                type: object
+                allOf:
+                  - $ref: '#/components/schemas/BasicAdConstraint'
+    keywordResponse:
+      description: The resulting keyword
+      allOf:
+        - type: object
+          required:
+            - keywordId
+            - adGroupId
+            - campaignId
+            - bid
+            - matchType
+            - state
+            - constraints
+          properties:
+            keywordId:
+              $ref: '#/components/schemas/keywordId'
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+            campaignId:
+              $ref: '#/components/schemas/campaignId'
+            bid:
+              $ref: '#/components/schemas/bid'
+            matchType:
+              $ref: '#/components/schemas/KeywordMatchTypeEnum'
+            state:
+              $ref: '#/components/schemas/KeywordStateEnum'
+            constraints:
+              $ref: '#/components/schemas/KeywordConstraint'
+        - $ref: '#/components/schemas/keywordSchema'
+    negativeKeywordResponse:
+      description: The resulting negative keyword
+      allOf:
+        - type: object
+          required:
+            - negativeKeywordId
+            - adGroupId
+            - campaignId
+            - matchType
+          properties:
+            negativeKeywordId:
+              $ref: '#/components/schemas/negativeKeywordId'
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+            campaignId:
+              $ref: '#/components/schemas/campaignId'
+            matchType:
+              $ref: '#/components/schemas/KeywordMatchTypeEnum'
+        - $ref: '#/components/schemas/keywordSchema'
+    targetCategoryResponse:
+      description: The resulting target category
+      allOf:
+        - type: object
+          required:
+            - targetCategoryId
+            - adGroupId
+            - campaignId
+            - bid
+            - state
+            - constraints
+          properties:
+            targetCategoryId:
+              $ref: '#/components/schemas/targetCategoryId'
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+            campaignId:
+              $ref: '#/components/schemas/campaignId'
+            bid:
+              $ref: '#/components/schemas/bid'
+            state:
+              $ref: '#/components/schemas/TargetCategoryStateEnum'
+            constraints:
+              $ref: '#/components/schemas/CategoryConstraint'
+        - $ref: '#/components/schemas/categorySchema'
+    negativeTargetCategoryResponse:
+      description: The resulting negative target category
+      allOf:
+        - type: object
+          required:
+            - negativeTargetCategoryId
+            - adGroupId
+            - campaignId
+            - categoryId
+          properties:
+            negativeTargetCategoryId:
+              $ref: '#/components/schemas/negativeTargetCategoryId'
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+            campaignId:
+              $ref: '#/components/schemas/campaignId'
+            categoryId:
+              $ref: '#/components/schemas/categoryId'
+        - $ref: '#/components/schemas/categorySchema'
+    NotFoundError:
+      type: object
+      required:
+        - type
+        - title
+        - detail
+        - status
+        - host
+      properties:
+        type:
+          description: Type URI for this problem
+          example: /problems/not-found
+        title:
+          description: Title describing the nature of the problem.
+          example: Not Found
+        detail:
+          description: Detailed error message describing in additional detail what caused the service to return this problem.
+          example: Requested object is not found.
+        host:
+          description: Host identifier describing the server instance that reported the problem.
+        status:
+          description: HTTP status returned from the endpoint causing the problem.
+          example: 404
+    BadRequestError:
+      type: object
+      required:
+        - type
+        - title
+        - detail
+        - status
+        - host
+      properties:
+        type:
+          description: Type URI for this problem
+          example: /problems/bad-request
+        title:
+          description: Title describing the nature of the problem.
+          example: Bad Request
+        detail:
+          description: Detailed error message describing in additional detail what caused the service to return this problem.
+          example: Error validating request. Consult the bol.com API documentation for more information.
+        host:
+          description: Host identifier describing the server instance that reported the problem.
+        status:
+          description: HTTP status returned from the endpoint causing the problem.
+          example: 400
+    InternalServerError:
+      type: object
+      required:
+        - title
+        - type
+        - detail
+        - status
+        - host
+      properties:
+        type:
+          description: Type URI for this problem
+          example: /problems/downstream-server-error
+        title:
+          description: Title describing the nature of the problem.
+          example: Downstream server error
+        detail:
+          description: Detailed error message describing in additional detail what caused the service to return this problem.
+          example: Internal downstream server error
+        host:
+          description: Host identifier describing the server instance that reported the problem.
+        status:
+          description: HTTP status returned from the endpoint causing the problem.
+          example: 500
+    UnauthorizedError:
+      type: object
+      required:
+        - type
+        - title
+        - detail
+        - status
+        - host
+      properties:
+        type:
+          description: Type URI for this problem
+          example: /problems/unauthorized
+        title:
+          description: Title describing the nature of the problem.
+          example: Unauthorized
+        detail:
+          description: Detailed error message describing in additional detail what caused the service to return this problem.
+        host:
+          description: Host identifier describing the server instance that reported the problem.
+        status:
+          description: HTTP status returned from the endpoint causing the problem.
+          example: 401
+    CampaignSuccess:
+      type: object
+      required:
+        - campaignId
+        - index
+        - campaign
+      properties:
+        campaignId:
+          type: string
+          description: The id of the campaign
+        index:
+          type: integer
+          description: Index of the operation
+        campaign:
+          $ref: '#/components/schemas/campaignResponse'
+    AdGroupSuccess:
+      type: object
+      required:
+        - adGroupId
+        - index
+        - adGroup
+      properties:
+        adGroupId:
+          type: string
+          description: The id of the adGroup
+        index:
+          type: integer
+          description: Index of the operation
+        adGroup:
+          $ref: '#/components/schemas/adGroupResponse'
+    AdSuccess:
+      type: object
+      required:
+        - adId
+        - index
+        - ad
+      properties:
+        adId:
+          type: string
+          description: The id of the ad
+        index:
+          type: integer
+          description: Index of the operation
+        ad:
+          $ref: '#/components/schemas/adResponse'
+    KeywordSuccess:
+      type: object
+      required:
+        - keywordId
+        - index
+        - keyword
+      properties:
+        keywordId:
+          type: string
+          description: The id of the keyword
+        index:
+          type: integer
+          description: Index of the operation
+        keyword:
+          $ref: '#/components/schemas/keywordResponse'
+    NegativeKeywordSuccess:
+      type: object
+      required:
+        - negativeKeywordId
+        - index
+        - negativeKeyword
+      properties:
+        negativeKeywordId:
+          type: string
+          description: The id of the negative keyword
+        index:
+          type: integer
+          description: Index of the operation
+        negativeKeyword:
+          $ref: '#/components/schemas/negativeKeywordResponse'
+    TargetCategorySuccess:
+      type: object
+      required:
+        - targetCategoryId
+        - index
+        - targetCategory
+      properties:
+        targetCategoryId:
+          type: string
+          description: The id of the target category
+        index:
+          type: integer
+          description: Index of the operation
+        targetCategory:
+          $ref: '#/components/schemas/targetCategoryResponse'
+    NegativeTargetCategorySuccess:
+      type: object
+      required:
+        - negativeTargetCategoryId
+        - index
+        - negativeTargetCategory
+      properties:
+        negativeTargetCategoryId:
+          type: string
+          description: The id of the negative target category
+        index:
+          type: integer
+          description: Index of the operation
+        negativeTargetCategory:
+          $ref: '#/components/schemas/negativeTargetCategoryResponse'
+    Error:
+      type: object
+      required:
+        - index
+        - violations
+      properties:
+        index:
+          type: integer
+          description: Index of the operation.
+        violations:
+          type: array
+          description: A list of errors for the specific result.
+          items:
+            $ref: '#/components/schemas/Violation'
+    Violation:
+      type: object
+      required:
+        - name
+        - reason
+      properties:
+        name:
+          type: string
+          description: The name of the violation for the specific result.
+        reason:
+          type: string
+          description: The reason for the violation for the specific result.
+    targetProductIdsFilter:
+      type: object
+      nullable: true
+      properties:
+        filter:
+          type: object
+          nullable: true
+          properties:
+            targetProductIds:
+              type: array
+              maxItems: 100
+              nullable: true
+              items:
+                type: string
+                description: Maximum 100 target product ids
+                allOf:
+                  - type: string
+                    description: The id of the target product
+    targetProductId:
+      type: string
+      description: The id of the target product entity
+      nullable: false
+    expressionId:
+      type: string
+      description: The id of the target product entity
+      nullable: false
+    type:
+      type: string
+      nullable: false
+      default: TARGET_CATEGORY
+      description: The expression type
+      enum:
+        - EAN_RELATION
+        - TARGET_CATEGORY
+    value:
+      type: string
+      nullable: false
+      description: The expression type
+    CreateTargetProductStateEnum:
+      type: string
+      description: The targeting Product state in creation
+      default: ENABLED
+      nullable: false
+      enum:
+        - ENABLED
+        - PAUSED
+    TargetProductStateEnum:
+      type: string
+      description: 'The targeting Product state'
+      default: ENABLED
+      nullable: false
+      enum:
+        - ENABLED
+        - PAUSED
+        - ARCHIVED
+    abstractTargetProductSchema:
+      allOf:
+        - type: object
+          required:
+            - bid
+            - adGroupId
+          properties:
+            bid:
+              $ref: '#/components/schemas/bid'
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+    abstractExpressionSchema:
+      allOf:
+        - type: object
+          required:
+            - type
+            - value
+          properties:
+            type:
+              $ref: '#/components/schemas/type'
+            value:
+              $ref: '#/components/schemas/value'
+    createTargetProductSchema:
+      allOf:
+        - $ref: '#/components/schemas/abstractTargetProductSchema'
+        - type: object
+          required:
+            - state
+          properties:
+            state:
+              $ref: '#/components/schemas/CreateTargetProductStateEnum'
+    createExpressionSchema:
+      allOf:
+        - type: object
+          required:
+            - targetProductId
+          properties:
+            targetProductId:
+              $ref: '#/components/schemas/targetProductId'
+        - $ref: '#/components/schemas/abstractExpressionSchema'
+    updateTargetProductSchema:
+      allOf:
+        - type: object
+          required:
+            - targetProductId
+            - state
+          properties:
+            targetProductId:
+              $ref: '#/components/schemas/targetProductId'
+            state:
+              $ref: '#/components/schemas/TargetProductStateEnum'
+        - $ref: '#/components/schemas/abstractTargetProductSchema'
+    targetProductResponse:
+      type: object
+      description: The resulting target product
+      allOf:
+        - type: object
+          required:
+            - targetProductId
+            - adGroupId
+            - campaignId
+            - state
+          properties:
+            targetProductId:
+              $ref: '#/components/schemas/targetProductId'
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+            campaignId:
+              $ref: '#/components/schemas/campaignId'
+            state:
+              $ref: '#/components/schemas/TargetProductStateEnum'
+        - $ref: '#/components/schemas/abstractTargetProductSchema'
+    expressionResponse:
+      type: object
+      description: The resulting expression
+      allOf:
+        - type: object
+          required:
+            - expressionId
+            - targetProductId
+            - adGroupId
+            - campaignId
+            - type
+            - value
+          properties:
+            expressionId:
+              $ref: '#/components/schemas/expressionId'
+            targetProductId:
+              $ref: '#/components/schemas/targetProductId'
+            adGroupId:
+              $ref: '#/components/schemas/adGroupId'
+            campaignId:
+              $ref: '#/components/schemas/campaignId'
+            type:
+              $ref: '#/components/schemas/type'
+            value:
+              $ref: '#/components/schemas/value'
+        - $ref: '#/components/schemas/abstractExpressionSchema'
+    TargetProductSuccess:
+      type: object
+      required:
+        - targetProductId
+        - index
+        - targetProduct
+      properties:
+        targetProductId:
+          type: string
+          description: The id of the target product
+        index:
+          type: integer
+          description: Index of the operation
+        targetProduct:
+          $ref: '#/components/schemas/targetProductResponse'
+    ExpressionSuccess:
+      type: object
+      required:
+        - expressionId
+        - index
+        - expression
+      properties:
+        expressionId:
+          type: string
+          description: The id of the expression
+        index:
+          type: integer
+          description: Index of the operation
+        expression:
+          $ref: '#/components/schemas/expressionResponse'
+  parameters:
+    advertiser-id:
+      name: advertiser-id
+      in: query
+      required: true
+      description: advertiser-id must be provided
+      schema:
+        type: string
+  examples:
+    CampaignResponseExample:
+      value:
+        campaigns:
+          success:
+            - index: 0
+              campaignId: "12345"
+              campaign:
+                campaignId: "12345"
+                name: Campaign
+                startDate: 2025-10-21
+                endDate: 2025-12-31
+                dailyBudget:
+                  amount: 100
+                  currency: EUR
+                totalBudget:
+                  amount: 150
+                  currency: EUR
+                targetCountries: [ NL, BE ]
+                targetChannels: [ DESKTOP, MOBILE, TABLET, APP ]
+                campaignType: AUTO
+                acosTargetPercentage: 20
+                state: ENABLED
+                constraints: [ PENDING_START_DATE ]
+          error:
+            - index: 1
+              violations:
+                - name: INVALID_REQUEST_BODY
+                  reason: Request body contains invalid value(s). Please modify the input and resubmit the request.
+    AdGroupResponseExample:
+      value:
+        adGroups:
+          success:
+            - index: 0
+              adGroupId: "12345"
+              adGroup:
+                adGroupId: "12345"
+                campaignId: "12345"
+                name: AdGroup
+                state: ENABLED
+                targetPages: [ SEARCH, PRODUCT, CATEGORY ]
+          error:
+            - index: 1
+              violations:
+                - name: INVALID_REQUEST_BODY
+                  reason: Request body contains invalid value(s). Please modify the input and resubmit the request.
+    AdResponseExample:
+      value:
+        ads:
+          success:
+            - index: 0
+              adId: "12345"
+              ad:
+                adId: "12345"
+                adGroupId: "12345"
+                campaignId: "12345"
+                ean: "9875612981623"
+                state: ENABLED
+                constraints: [ BLOCKLISTED ]
+          error:
+            - index: 1
+              violations:
+                - name: INVALID_REQUEST_BODY
+                  reason: Request body contains invalid value(s). Please modify the input and resubmit the request.
+    KeywordResponseExample:
+      value:
+        keywords:
+          success:
+            - index: 0
+              keywordId: "12345"
+              keyword:
+                keywordId: "12345"
+                adGroupId: "12345"
+                campaignId: "54321"
+                keywordText: keyword
+                matchType: EXACT
+                bid:
+                  amount: 0.5
+                  currency: EUR
+                state: ENABLED
+                constraints: [ MINIMUM_BID_RESTRICTION ]
+          error:
+            - index: 1
+              violations:
+                - name: INVALID_REQUEST_BODY
+                  reason: Request body contains invalid value(s). Please modify the input and resubmit the request.
+    NegativeKeywordResponseExample:
+      value:
+        negativeKeywords:
+          success:
+            - index: 0
+              negativeKeywordId: "12345"
+              negativeKeyword:
+                negativeKeywordId: "12345"
+                adGroupId: "12345"
+                campaignId: "54321"
+                keywordText: keyword
+                matchType: EXACT
+          error:
+            - index: 1
+              violations:
+                - name: INVALID_REQUEST_BODY
+                  reason: Request body contains invalid value(s). Please modify the input and resubmit the request.
+    TargetCategoryResponseExample:
+      value:
+        targetCategories:
+          success:
+            - index: 0
+              targetCategoryId: "12345"
+              targetCategory:
+                targetCategoryId: "12345"
+                adGroupId: "12345"
+                campaignId: "54321"
+                categoryId: "12345"
+                bid:
+                  amount: 0.5
+                  currency: EUR
+                state: ENABLED
+                constraints: [ MINIMUM_BID_RESTRICTION ]
+          error:
+            - index: 1
+              violations:
+                - name: INVALID_REQUEST_BODY
+                  reason: Request body contains invalid value(s). Please modify the input and resubmit the request.
+    NegativeTargetCategoryResponseExample:
+      value:
+        negativeTargetCategories:
+          success:
+            - index: 0
+              negativeTargetCategoryId: "12345"
+              negativeTargetCategory:
+                negativeTargetCategoryId: "12345"
+                adGroupId: "12345"
+                campaignId: "54321"
+                categoryId: "12345"
+          error:
+            - index: 1
+              violations:
+                - name: INVALID_REQUEST_BODY
+                  reason: Request body contains invalid value(s). Please modify the input and resubmit the request.
+    ListCampaignsResponseExample:
+      value:
+        campaigns:
+          - campaignId: "12345"
+            name: Campaign
+            state: ENABLED
+            startDate: 2025-10-21
+            endDate: 2025-12-31
+            dailyBudget:
+              amount: 100
+              currency: EUR
+            totalBudget:
+              amount: 100
+              currency: EUR
+            targetCountries: [ NL, BE ]
+            targetChannels: [ DESKTOP, MOBILE, TABLET, APP ]
+            campaignType: AUTO
+            acosTargetPercentage: 20
+            constraints: [ OUT_OF_DAILY_BUDGET, OUT_OF_TOTAL_BUDGET ]
+            campaignConstraints: [
+              {
+                "reason": OUT_OF_DAILY_BUDGET,
+                "creationDateTime": "2024-09-13T13:16:03.892616+02:00",
+              } ,
+              {
+                "reason": OUT_OF_TOTAL_BUDGET,
+                "creationDateTime": "2024-10-16T15:01:08.098715+02:00",
+              }
+            ]
+    ListAdGroupsResponseExample:
+      value:
+        adGroups:
+          - adGroupId: "12345"
+            campaignId: "12345"
+            name: AdGroup
+            state: ENABLED
+            targetPages: [ SEARCH, CATEGORY ]
+    ListAdsResponseExample:
+      value:
+        ads:
+          - adId: "12345"
+            adGroupId: "12345"
+            campaignId: "12345"
+            ean: "12345"
+            state: ENABLED
+            constraints: [ BLOCKLISTED ]
+            adConstraints: [ {
+              "reason": "BLOCKLISTED",
+              "country": "NL",
+              "creationDateTime": "2024-09-13T13:16:03.892"
+            } ]
+    ListKeywordsResponseExample:
+      value:
+        keywords:
+          keywordId: "12345"
+          adGroupId: "12345"
+          campaignId: "12345"
+          bid:
+            amount: 0.5
+            currency: EUR
+          keywordText: text
+          matchType: EXACT
+          state: ENABLED
+          constraints: [ MINIMUM_BID_RESTRICTION ]
+    ListNegativeKeywordsResponseExample:
+      value:
+        negativeKeywords:
+          negativeKeywordId: "12345"
+          adGroupId: "12345"
+          campaignId: "12345"
+          keywordText: text
+          matchType: EXACT
+    ListTargetCategoriesResponseExample:
+      value:
+        targetCategories:
+          targetCategoryId: "12345"
+          adGroupId: "12345"
+          campaignId: "12345"
+          bid:
+            amount: 0.5
+            currency: EUR
+          categoryId: "12345"
+          state: ENABLED
+          constraints: [ MINIMUM_BID_RESTRICTION ]
+    ListNegativeTargetCategoriesResponseExample:
+      value:
+        negativeTargetCategories:
+          negativeTargetCategoryId: "12345"
+          adGroupId: "12345"
+          campaignId: "12345"
+          categoryId: "12345"
+    ListTargetProductResponseExample:
+      value:
+        targetProducts:
+          - targetProductId: "12345"
+            bid:
+              amount: 50
+              currency: EUR
+            state: ENABLED
+            adGroupId: "101"
+            campaignId: "101"
+    ListExpressionResponseExample:
+      value:
+        expressions:
+          - expressionId: "12345"
+            type: "TARGET_CATEGORY"
+            value: "2010"
+            targetProductId: "101"
+            adGroupId: "101"
+            campaignId: "101"
+    TargetProductResponseExample:
+      value:
+        targetProducts:
+          success:
+            - index: 0
+              targetProductId: "12345"
+              targetProduct:
+                targetProductId: "12345"
+                adGroupId: "101"
+                campaignId: "101"
+                bid:
+                  amount: 50
+                  currency: EUR
+                state: ENABLED
+          error:
+            - index: 1
+              violations:
+                - name: "INVALID_REQUEST_BODY"
+                  reason: "Request body contains invalid value(s). Please modify the input and resubmit the request."
+    ExpressionResponseExample:
+      value:
+        targetProducts:
+          success:
+            - index: 0
+              expressionId: "100"
+              expression:
+                type: "TARGET_CATEGORY"
+                value: "2010"
+                targetProductId: "101"
+                adGroupId: "101"
+                campaignId: "101"
+          error:
+            - index: 1
+              violations:
+                - name: "INVALID_REQUEST_BODY"
+                  reason: "Request body contains invalid value(s). Please modify the input and resubmit the request."
