@@ -20,3 +20,9 @@ bol's server gives `bulk-reporting.json` in more than one form at the same addre
 The files state no open licence. They are bol's and stand under bol's terms. In their field `termsOfService`, `bulk-reporting.json` names https://api.bol.com/retailer/public/Retailer-API/legal/terms-of-service.html.
 
 They are published here by a decision of the maintainer and not by a permission of bol. The licences of this repository, AGPL 3.0 only and the commercial licence, cover only what this repository adds, not these files. This package is independent of bol and not affiliated with it.
+
+## What was changed
+
+The files above are unchanged. `campaign-management.indented.yml` is a copy of `campaign-management.yml` with one space added before the closing bracket of two lists (lines 3247 and 3269): YAML 1.2 does not allow the bracket at the depth of the list's name, and the generator's YAML reader refuses it. The package is generated from the copy.
+
+`profile.json` corrects what else the generator does not read well; `record.json` holds the names it gave.

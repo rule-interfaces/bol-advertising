@@ -1,0 +1,857 @@
+{
+  "calls": {
+    "DELETE /expressions": "expressions.delete",
+    "DELETE /negative-keywords": "negativeKeywords.delete",
+    "DELETE /negative-target-categories": "negativeTargetCategories.delete",
+    "GET /budget-settings": "budgetSettings.get",
+    "GET /bulk-reports/{report-id}#Accept=application/vnd.advertiser.v11+json": "bulkReport(_:).get",
+    "GET /performance": "performance.get",
+    "GET /performance/advertiser": "performance.advertiser.get",
+    "GET /performance/category": "performance.category.get",
+    "GET /performance/search-term": "performance.searchTerm.get",
+    "GET /performance/target-page": "performance.targetPage.get",
+    "POST /account-budgets": "accountBudgets.create",
+    "POST /account-budgets/list": "accountBudgets.list.callAsFunction",
+    "POST /ad-groups": "adGroups.create",
+    "POST /ad-groups/list": "adGroups.list.callAsFunction",
+    "POST /ads": "ads.create",
+    "POST /ads/list": "ads.list.callAsFunction",
+    "POST /billing-advertiser/list": "billingAdvertiser.list.callAsFunction",
+    "POST /bulk-reports#Accept=application/vnd.advertiser.v11+json": "bulkReports.create",
+    "POST /campaign-budgets/list": "campaignBudgets.list.callAsFunction",
+    "POST /campaigns": "campaigns.create",
+    "POST /campaigns/list": "campaigns.list.callAsFunction",
+    "POST /expressions": "expressions.create",
+    "POST /expressions/list": "expressions.list.callAsFunction",
+    "POST /free-credits/list": "freeCredits.list.callAsFunction",
+    "POST /insights/categories": "insights.categories.get",
+    "POST /insights/pdps": "insights.pdps.get",
+    "POST /insights/search-terms": "insights.searchTerms.get",
+    "POST /keywords": "keywords.create",
+    "POST /keywords/list": "keywords.list.callAsFunction",
+    "POST /negative-keywords": "negativeKeywords.create",
+    "POST /negative-keywords/list": "negativeKeywords.list.callAsFunction",
+    "POST /negative-target-categories": "negativeTargetCategories.create",
+    "POST /negative-target-categories/list": "negativeTargetCategories.list.callAsFunction",
+    "POST /target-categories": "targetCategories.create",
+    "POST /target-categories/list": "targetCategories.list.callAsFunction",
+    "POST /target-products": "targetProducts.create",
+    "POST /target-products/list": "targetProducts.list.callAsFunction",
+    "PUT /account-budgets": "accountBudgets.update",
+    "PUT /ad-groups": "adGroups.update",
+    "PUT /ads": "ads.update",
+    "PUT /budget-settings": "budgetSettings.replace",
+    "PUT /campaigns": "campaigns.update",
+    "PUT /keywords": "keywords.update",
+    "PUT /target-categories": "targetCategories.update",
+    "PUT /target-products": "targetProducts.update"
+  },
+  "cases": {
+    "Bol.Advertising.API.AccountBudgets.List.Reply.CallAsFunction.AccountBudgets.Amount.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.API.AccountBudgets.List.Reply.CallAsFunction.AccountBudgets.Spend.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.API.AccountBudgets.List.Reply.CallAsFunction.AccountBudgets.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled"
+    },
+    "Bol.Advertising.API.AccountBudgets.Request.Create.AccountBudgets.Amount.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.API.AccountBudgets.Request.Update.AccountBudgets.Amount.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.API.AccountBudgets.Request.Update.AccountBudgets.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled"
+    },
+    "Bol.Advertising.API.AdGroups.List.Reply.CallAsFunction.AdGroups.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.AdGroups.List.Reply.CallAsFunction.AdGroups.TargetPages": {
+      "CATEGORY": "category",
+      "PRODUCT": "product",
+      "SEARCH": "search"
+    },
+    "Bol.Advertising.API.AdGroups.List.RequestValues.CallAsFunction.Filter.States": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.AdGroups.Request.Create.AdGroups.State": {
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.AdGroups.Request.Create.AdGroups.TargetPages": {
+      "CATEGORY": "category",
+      "PRODUCT": "product",
+      "SEARCH": "search"
+    },
+    "Bol.Advertising.API.AdGroups.Request.Update.AdGroups.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.AdGroups.Request.Update.AdGroups.TargetPages": {
+      "CATEGORY": "category",
+      "PRODUCT": "product",
+      "SEARCH": "search"
+    },
+    "Bol.Advertising.API.Ads.List.Reply.CallAsFunction.Ads.AdConstraints.Country": {
+      "BE": "be",
+      "NL": "nl"
+    },
+    "Bol.Advertising.API.Ads.List.Reply.CallAsFunction.Ads.AdConstraints.Reason": {
+      "BLOCKLISTED": "blocklisted",
+      "NOT_BEST_OFFER": "notBestOffer"
+    },
+    "Bol.Advertising.API.Ads.List.Reply.CallAsFunction.Ads.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.Ads.List.RequestValues.CallAsFunction.Filter.States": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.Ads.Request.Create.Ads.State": {
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.Ads.Request.Update.Ads.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.BudgetSettings.Reply.Get.Mode": {
+      "ADVANCED": "advanced",
+      "BASIC": "basic"
+    },
+    "Bol.Advertising.API.BudgetSettings.Reply.Replace.Mode": {
+      "ADVANCED": "advanced",
+      "BASIC": "basic"
+    },
+    "Bol.Advertising.API.BudgetSettings.Request.Replace.Mode": {
+      "ADVANCED": "advanced",
+      "BASIC": "basic"
+    },
+    "Bol.Advertising.API.BulkReports.Request.CreateQuery.ReportType": {
+      "ADVERTISER_PERFORMANCE": "advertiserPerformance",
+      "AD_GROUP_PERFORMANCE": "adGroupPerformance",
+      "AD_PERFORMANCE": "adPerformance",
+      "ATTRIBUTION": "attribution",
+      "BIDDING": "bidding",
+      "BS_CAMPAIGN_PERFORMANCE": "bsCampaignPerformance",
+      "BS_TARGET_PLACEMENT_PERFORMANCE": "bsTargetPlacementPerformance",
+      "CAMPAIGN_PERFORMANCE": "campaignPerformance",
+      "CATEGORY_PERFORMANCE": "categoryPerformance",
+      "KEYWORD_PERFORMANCE": "keywordPerformance",
+      "PDP_PERFORMANCE": "pdpPerformance",
+      "SEARCH_TERM_PERFORMANCE": "searchTermPerformance",
+      "SOV": "sov",
+      "TARGET_CATEGORY_PERFORMANCE": "targetCategoryPerformance",
+      "TARGET_PAGE_PERFORMANCE": "targetPagePerformance",
+      "TARGET_PRODUCT_PERFORMANCE": "targetProductPerformance"
+    },
+    "Bol.Advertising.API.CampaignBudgets.List.Reply.CallAsFunction.CampaignBudgets.DailyBudget.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.API.CampaignBudgets.List.Reply.CallAsFunction.CampaignBudgets.DailySpend.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.API.CampaignBudgets.List.Reply.CallAsFunction.CampaignBudgets.TotalBudget.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.API.CampaignBudgets.List.Reply.CallAsFunction.CampaignBudgets.TotalSpend.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.CampaignConstraints.Reason": {
+      "ADVERTISER_IS_INACTIVE": "advertiserIsInactive",
+      "ENDED": "ended",
+      "NO_ACTIVE_ACCOUNT_BUDGET": "noActiveAccountBudget",
+      "OUT_OF_ACCOUNT_BUDGET": "outOfAccountBudget",
+      "OUT_OF_DAILY_BUDGET": "outOfDailyBudget",
+      "OUT_OF_TOTAL_BUDGET": "outOfTotalBudget",
+      "PENDING_BUDGET_VALIDATION": "pendingBudgetValidation",
+      "PENDING_START_DATE": "pendingStartDate"
+    },
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.CampaignType": {
+      "AUTO": "auto",
+      "MANUAL": "manual"
+    },
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.Constraints": {
+      "ADVERTISER_IS_INACTIVE": "advertiserIsInactive",
+      "ENDED": "ended",
+      "NO_ACTIVE_ACCOUNT_BUDGET": "noActiveAccountBudget",
+      "OUT_OF_ACCOUNT_BUDGET": "outOfAccountBudget",
+      "OUT_OF_DAILY_BUDGET": "outOfDailyBudget",
+      "OUT_OF_TOTAL_BUDGET": "outOfTotalBudget",
+      "PENDING_BUDGET_VALIDATION": "pendingBudgetValidation",
+      "PENDING_START_DATE": "pendingStartDate"
+    },
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.DailyBudget.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.TargetChannels": {
+      "APP": "app",
+      "DESKTOP": "desktop",
+      "MOBILE": "mobile",
+      "TABLET": "tablet"
+    },
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.TargetCountries": {
+      "BE": "be",
+      "NL": "nl"
+    },
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.TotalBudget.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.API.Campaigns.List.RequestValues.CallAsFunction.Filter.States": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.Campaigns.Request.Create.Campaigns.CampaignType": {
+      "AUTO": "auto",
+      "MANUAL": "manual"
+    },
+    "Bol.Advertising.API.Campaigns.Request.Create.Campaigns.DailyBudget.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.API.Campaigns.Request.Create.Campaigns.State": {
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.Campaigns.Request.Create.Campaigns.TargetChannels": {
+      "APP": "app",
+      "DESKTOP": "desktop",
+      "MOBILE": "mobile",
+      "TABLET": "tablet"
+    },
+    "Bol.Advertising.API.Campaigns.Request.Create.Campaigns.TargetCountries": {
+      "BE": "be",
+      "NL": "nl"
+    },
+    "Bol.Advertising.API.Campaigns.Request.Create.Campaigns.TotalBudget.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.API.Campaigns.Request.Update.Campaigns.DailyBudget.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.API.Campaigns.Request.Update.Campaigns.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.Campaigns.Request.Update.Campaigns.TargetChannels": {
+      "APP": "app",
+      "DESKTOP": "desktop",
+      "MOBILE": "mobile",
+      "TABLET": "tablet"
+    },
+    "Bol.Advertising.API.Campaigns.Request.Update.Campaigns.TargetCountries": {
+      "BE": "be",
+      "NL": "nl"
+    },
+    "Bol.Advertising.API.Campaigns.Request.Update.Campaigns.TotalBudget.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.API.Expressions.List.Reply.CallAsFunction.Expressions.TypeValue": {
+      "EAN_RELATION": "eanRelation",
+      "TARGET_CATEGORY": "targetCategory"
+    },
+    "Bol.Advertising.API.Expressions.Request.Create.Expressions.TypeValue": {
+      "EAN_RELATION": "eanRelation",
+      "TARGET_CATEGORY": "targetCategory"
+    },
+    "Bol.Advertising.API.FreeCredits.List.Reply.CallAsFunction.FreeCredits.Amount.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.API.FreeCredits.List.Reply.CallAsFunction.FreeCredits.Spend.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.API.FreeCredits.List.Reply.CallAsFunction.FreeCredits.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled"
+    },
+    "Bol.Advertising.API.Keywords.List.Reply.CallAsFunction.Keywords.MatchType": {
+      "EXACT": "exact",
+      "PHRASE": "phrase"
+    },
+    "Bol.Advertising.API.Keywords.List.Reply.CallAsFunction.Keywords.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.Keywords.List.RequestValues.CallAsFunction.Filter.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.Keywords.List.RequestValues.CallAsFunction.Filter.States": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.Keywords.Request.Update.Keywords.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.NegativeKeywords.List.Reply.CallAsFunction.NegativeKeywords.MatchType": {
+      "EXACT": "exact",
+      "PHRASE": "phrase"
+    },
+    "Bol.Advertising.API.Performance.Request.GetQuery.EntityType": {
+      "AD": "ad",
+      "AD_GROUP": "adGroup",
+      "CAMPAIGN": "campaign",
+      "KEYWORD": "keyword",
+      "TARGET_CATEGORY": "targetCategory",
+      "TARGET_PRODUCT": "targetProduct"
+    },
+    "Bol.Advertising.API.TargetCategories.List.Reply.CallAsFunction.TargetCategories.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.TargetCategories.List.RequestValues.CallAsFunction.Filter.States": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.TargetCategories.Request.Update.TargetCategories.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.TargetProducts.List.Reply.CallAsFunction.TargetProducts.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.TargetProducts.List.RequestValues.CallAsFunction.Filter.States": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.TargetProducts.Request.Create.TargetProducts.State": {
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.API.TargetProducts.Request.Update.TargetProducts.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.AccountBudgetResponse.Amount.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.AccountBudgetResponse.Spend.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.AccountBudgetResponse.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled"
+    },
+    "Bol.Advertising.AdGroupResponse.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.AdGroupResponse.TargetPages": {
+      "CATEGORY": "category",
+      "PRODUCT": "product",
+      "SEARCH": "search"
+    },
+    "Bol.Advertising.AdResponse.AdConstraints.Country": {
+      "BE": "be",
+      "NL": "nl"
+    },
+    "Bol.Advertising.AdResponse.AdConstraints.Reason": {
+      "BLOCKLISTED": "blocklisted",
+      "NOT_BEST_OFFER": "notBestOffer"
+    },
+    "Bol.Advertising.AdResponse.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.Bid.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.CampaignResponse.CampaignConstraints.Reason": {
+      "ADVERTISER_IS_INACTIVE": "advertiserIsInactive",
+      "ENDED": "ended",
+      "NO_ACTIVE_ACCOUNT_BUDGET": "noActiveAccountBudget",
+      "OUT_OF_ACCOUNT_BUDGET": "outOfAccountBudget",
+      "OUT_OF_DAILY_BUDGET": "outOfDailyBudget",
+      "OUT_OF_TOTAL_BUDGET": "outOfTotalBudget",
+      "PENDING_BUDGET_VALIDATION": "pendingBudgetValidation",
+      "PENDING_START_DATE": "pendingStartDate"
+    },
+    "Bol.Advertising.CampaignResponse.CampaignType": {
+      "AUTO": "auto",
+      "MANUAL": "manual"
+    },
+    "Bol.Advertising.CampaignResponse.Constraints": {
+      "ADVERTISER_IS_INACTIVE": "advertiserIsInactive",
+      "ENDED": "ended",
+      "NO_ACTIVE_ACCOUNT_BUDGET": "noActiveAccountBudget",
+      "OUT_OF_ACCOUNT_BUDGET": "outOfAccountBudget",
+      "OUT_OF_DAILY_BUDGET": "outOfDailyBudget",
+      "OUT_OF_TOTAL_BUDGET": "outOfTotalBudget",
+      "PENDING_BUDGET_VALIDATION": "pendingBudgetValidation",
+      "PENDING_START_DATE": "pendingStartDate"
+    },
+    "Bol.Advertising.CampaignResponse.DailyBudget.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.CampaignResponse.State": {
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.CampaignResponse.TargetChannels": {
+      "APP": "app",
+      "DESKTOP": "desktop",
+      "MOBILE": "mobile",
+      "TABLET": "tablet"
+    },
+    "Bol.Advertising.CampaignResponse.TargetCountries": {
+      "BE": "be",
+      "NL": "nl"
+    },
+    "Bol.Advertising.CampaignResponse.TotalBudget.Currency": {
+      "EUR": "eur"
+    },
+    "Bol.Advertising.CreateKeywordSchema.MatchType": {
+      "EXACT": "exact",
+      "PHRASE": "phrase"
+    },
+    "Bol.Advertising.CreateKeywordSchema.State": {
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.CreateNegativeKeywordSchema.MatchType": {
+      "EXACT": "exact",
+      "PHRASE": "phrase"
+    },
+    "Bol.Advertising.CreateTargetCategorySchema.State": {
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.ExpressionResponse.TypeValue": {
+      "EAN_RELATION": "eanRelation",
+      "TARGET_CATEGORY": "targetCategory"
+    },
+    "Bol.Advertising.KeywordResponse.MatchType": {
+      "EXACT": "exact",
+      "PHRASE": "phrase"
+    },
+    "Bol.Advertising.KeywordResponse.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.NegativeKeywordResponse.MatchType": {
+      "EXACT": "exact",
+      "PHRASE": "phrase"
+    },
+    "Bol.Advertising.PerformanceMetricsWithIds.EntityType": {
+      "AD": "ad",
+      "AD_GROUP": "adGroup",
+      "CAMPAIGN": "campaign",
+      "KEYWORD": "keyword",
+      "TARGET_CATEGORY": "targetCategory"
+    },
+    "Bol.Advertising.PerformanceMetricsWithSearchTerm.KeywordMatchType": {
+      "EXACT": "exact",
+      "PHRASE": "phrase"
+    },
+    "Bol.Advertising.PerformanceMetricsWithTargetPage.TargetPage": {
+      "CATEGORY": "category",
+      "PDP": "pdp",
+      "SEARCH": "search"
+    },
+    "Bol.Advertising.ProcessStatus.Status": {
+      "FAILURE": "failure",
+      "PENDING": "pending",
+      "SUCCESS": "success",
+      "TIMEOUT": "timeout"
+    },
+    "Bol.Advertising.TargetCategoryResponse.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    },
+    "Bol.Advertising.TargetProductResponse.State": {
+      "ARCHIVED": "archived",
+      "ENABLED": "enabled",
+      "PAUSED": "paused"
+    }
+  },
+  "nested": [
+    "Bol.Advertising.API.AccountBudgets.List.Reply.CallAsFunction",
+    "Bol.Advertising.API.AccountBudgets.List.Reply.CallAsFunction.AccountBudgets",
+    "Bol.Advertising.API.AccountBudgets.List.Reply.CallAsFunction.AccountBudgets.Amount",
+    "Bol.Advertising.API.AccountBudgets.List.Reply.CallAsFunction.AccountBudgets.Amount.Currency",
+    "Bol.Advertising.API.AccountBudgets.List.Reply.CallAsFunction.AccountBudgets.Spend",
+    "Bol.Advertising.API.AccountBudgets.List.Reply.CallAsFunction.AccountBudgets.Spend.Currency",
+    "Bol.Advertising.API.AccountBudgets.List.Reply.CallAsFunction.AccountBudgets.State",
+    "Bol.Advertising.API.AccountBudgets.List.RequestValues.CallAsFunction",
+    "Bol.Advertising.API.AccountBudgets.List.RequestValues.CallAsFunction.Filter",
+    "Bol.Advertising.API.AccountBudgets.Reply.Create",
+    "Bol.Advertising.API.AccountBudgets.Reply.Create.AccountBudgets",
+    "Bol.Advertising.API.AccountBudgets.Reply.Update",
+    "Bol.Advertising.API.AccountBudgets.Reply.Update.AccountBudgets",
+    "Bol.Advertising.API.AccountBudgets.Request.Create",
+    "Bol.Advertising.API.AccountBudgets.Request.Create.AccountBudgets",
+    "Bol.Advertising.API.AccountBudgets.Request.Create.AccountBudgets.Amount",
+    "Bol.Advertising.API.AccountBudgets.Request.Create.AccountBudgets.Amount.Currency",
+    "Bol.Advertising.API.AccountBudgets.Request.Update",
+    "Bol.Advertising.API.AccountBudgets.Request.Update.AccountBudgets",
+    "Bol.Advertising.API.AccountBudgets.Request.Update.AccountBudgets.Amount",
+    "Bol.Advertising.API.AccountBudgets.Request.Update.AccountBudgets.Amount.Currency",
+    "Bol.Advertising.API.AccountBudgets.Request.Update.AccountBudgets.State",
+    "Bol.Advertising.API.AdGroups.List.Reply.CallAsFunction",
+    "Bol.Advertising.API.AdGroups.List.Reply.CallAsFunction.AdGroups",
+    "Bol.Advertising.API.AdGroups.List.Reply.CallAsFunction.AdGroups.State",
+    "Bol.Advertising.API.AdGroups.List.Reply.CallAsFunction.AdGroups.TargetPages",
+    "Bol.Advertising.API.AdGroups.List.RequestValues.CallAsFunction",
+    "Bol.Advertising.API.AdGroups.List.RequestValues.CallAsFunction.Filter",
+    "Bol.Advertising.API.AdGroups.List.RequestValues.CallAsFunction.Filter.States",
+    "Bol.Advertising.API.AdGroups.Reply.Create",
+    "Bol.Advertising.API.AdGroups.Reply.Create.AdGroups",
+    "Bol.Advertising.API.AdGroups.Reply.Update",
+    "Bol.Advertising.API.AdGroups.Reply.Update.AdGroups",
+    "Bol.Advertising.API.AdGroups.Request.Create",
+    "Bol.Advertising.API.AdGroups.Request.Create.AdGroups",
+    "Bol.Advertising.API.AdGroups.Request.Create.AdGroups.State",
+    "Bol.Advertising.API.AdGroups.Request.Create.AdGroups.TargetPages",
+    "Bol.Advertising.API.AdGroups.Request.Update",
+    "Bol.Advertising.API.AdGroups.Request.Update.AdGroups",
+    "Bol.Advertising.API.AdGroups.Request.Update.AdGroups.State",
+    "Bol.Advertising.API.AdGroups.Request.Update.AdGroups.TargetPages",
+    "Bol.Advertising.API.Ads.List.Reply.CallAsFunction",
+    "Bol.Advertising.API.Ads.List.Reply.CallAsFunction.Ads",
+    "Bol.Advertising.API.Ads.List.Reply.CallAsFunction.Ads.AdConstraints",
+    "Bol.Advertising.API.Ads.List.Reply.CallAsFunction.Ads.AdConstraints.Country",
+    "Bol.Advertising.API.Ads.List.Reply.CallAsFunction.Ads.AdConstraints.Reason",
+    "Bol.Advertising.API.Ads.List.Reply.CallAsFunction.Ads.State",
+    "Bol.Advertising.API.Ads.List.RequestValues.CallAsFunction",
+    "Bol.Advertising.API.Ads.List.RequestValues.CallAsFunction.Filter",
+    "Bol.Advertising.API.Ads.List.RequestValues.CallAsFunction.Filter.States",
+    "Bol.Advertising.API.Ads.Reply.Create",
+    "Bol.Advertising.API.Ads.Reply.Create.Ads",
+    "Bol.Advertising.API.Ads.Reply.Update",
+    "Bol.Advertising.API.Ads.Reply.Update.Ads",
+    "Bol.Advertising.API.Ads.Request.Create",
+    "Bol.Advertising.API.Ads.Request.Create.Ads",
+    "Bol.Advertising.API.Ads.Request.Create.Ads.State",
+    "Bol.Advertising.API.Ads.Request.Update",
+    "Bol.Advertising.API.Ads.Request.Update.Ads",
+    "Bol.Advertising.API.Ads.Request.Update.Ads.State",
+    "Bol.Advertising.API.BillingAdvertiser.List.Reply.CallAsFunction",
+    "Bol.Advertising.API.BillingAdvertiser.List.Reply.CallAsFunction.BillingAdvertisers",
+    "Bol.Advertising.API.BudgetSettings.Reply.Get",
+    "Bol.Advertising.API.BudgetSettings.Reply.Get.Mode",
+    "Bol.Advertising.API.BudgetSettings.Reply.Replace",
+    "Bol.Advertising.API.BudgetSettings.Reply.Replace.Mode",
+    "Bol.Advertising.API.BudgetSettings.Request.Replace",
+    "Bol.Advertising.API.BudgetSettings.Request.Replace.Mode",
+    "Bol.Advertising.API.BulkReports.Request.CreateQuery",
+    "Bol.Advertising.API.BulkReports.Request.CreateQuery.ReportType",
+    "Bol.Advertising.API.CampaignBudgets.List.Reply.CallAsFunction",
+    "Bol.Advertising.API.CampaignBudgets.List.Reply.CallAsFunction.CampaignBudgets",
+    "Bol.Advertising.API.CampaignBudgets.List.Reply.CallAsFunction.CampaignBudgets.DailyBudget",
+    "Bol.Advertising.API.CampaignBudgets.List.Reply.CallAsFunction.CampaignBudgets.DailyBudget.Currency",
+    "Bol.Advertising.API.CampaignBudgets.List.Reply.CallAsFunction.CampaignBudgets.DailySpend",
+    "Bol.Advertising.API.CampaignBudgets.List.Reply.CallAsFunction.CampaignBudgets.DailySpend.Currency",
+    "Bol.Advertising.API.CampaignBudgets.List.Reply.CallAsFunction.CampaignBudgets.TotalBudget",
+    "Bol.Advertising.API.CampaignBudgets.List.Reply.CallAsFunction.CampaignBudgets.TotalBudget.Currency",
+    "Bol.Advertising.API.CampaignBudgets.List.Reply.CallAsFunction.CampaignBudgets.TotalSpend",
+    "Bol.Advertising.API.CampaignBudgets.List.Reply.CallAsFunction.CampaignBudgets.TotalSpend.Currency",
+    "Bol.Advertising.API.CampaignBudgets.List.RequestValues.CallAsFunction",
+    "Bol.Advertising.API.CampaignBudgets.List.RequestValues.CallAsFunction.Filter",
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction",
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns",
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.CampaignConstraints",
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.CampaignConstraints.Reason",
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.CampaignType",
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.Constraints",
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.DailyBudget",
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.DailyBudget.Currency",
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.State",
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.TargetChannels",
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.TargetCountries",
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.TotalBudget",
+    "Bol.Advertising.API.Campaigns.List.Reply.CallAsFunction.Campaigns.TotalBudget.Currency",
+    "Bol.Advertising.API.Campaigns.List.RequestValues.CallAsFunction",
+    "Bol.Advertising.API.Campaigns.List.RequestValues.CallAsFunction.Filter",
+    "Bol.Advertising.API.Campaigns.List.RequestValues.CallAsFunction.Filter.States",
+    "Bol.Advertising.API.Campaigns.Reply.Create",
+    "Bol.Advertising.API.Campaigns.Reply.Create.Campaigns",
+    "Bol.Advertising.API.Campaigns.Reply.Update",
+    "Bol.Advertising.API.Campaigns.Reply.Update.Campaigns",
+    "Bol.Advertising.API.Campaigns.Request.Create",
+    "Bol.Advertising.API.Campaigns.Request.Create.Campaigns",
+    "Bol.Advertising.API.Campaigns.Request.Create.Campaigns.CampaignType",
+    "Bol.Advertising.API.Campaigns.Request.Create.Campaigns.DailyBudget",
+    "Bol.Advertising.API.Campaigns.Request.Create.Campaigns.DailyBudget.Currency",
+    "Bol.Advertising.API.Campaigns.Request.Create.Campaigns.State",
+    "Bol.Advertising.API.Campaigns.Request.Create.Campaigns.TargetChannels",
+    "Bol.Advertising.API.Campaigns.Request.Create.Campaigns.TargetCountries",
+    "Bol.Advertising.API.Campaigns.Request.Create.Campaigns.TotalBudget",
+    "Bol.Advertising.API.Campaigns.Request.Create.Campaigns.TotalBudget.Currency",
+    "Bol.Advertising.API.Campaigns.Request.Update",
+    "Bol.Advertising.API.Campaigns.Request.Update.Campaigns",
+    "Bol.Advertising.API.Campaigns.Request.Update.Campaigns.DailyBudget",
+    "Bol.Advertising.API.Campaigns.Request.Update.Campaigns.DailyBudget.Currency",
+    "Bol.Advertising.API.Campaigns.Request.Update.Campaigns.State",
+    "Bol.Advertising.API.Campaigns.Request.Update.Campaigns.TargetChannels",
+    "Bol.Advertising.API.Campaigns.Request.Update.Campaigns.TargetCountries",
+    "Bol.Advertising.API.Campaigns.Request.Update.Campaigns.TotalBudget",
+    "Bol.Advertising.API.Campaigns.Request.Update.Campaigns.TotalBudget.Currency",
+    "Bol.Advertising.API.Expressions.List.Reply.CallAsFunction",
+    "Bol.Advertising.API.Expressions.List.Reply.CallAsFunction.Expressions",
+    "Bol.Advertising.API.Expressions.List.Reply.CallAsFunction.Expressions.TypeValue",
+    "Bol.Advertising.API.Expressions.List.RequestValues.CallAsFunction",
+    "Bol.Advertising.API.Expressions.List.RequestValues.CallAsFunction.Filter",
+    "Bol.Advertising.API.Expressions.Reply.Create",
+    "Bol.Advertising.API.Expressions.Reply.Create.Expressions",
+    "Bol.Advertising.API.Expressions.Reply.Delete",
+    "Bol.Advertising.API.Expressions.Reply.Delete.Expressions",
+    "Bol.Advertising.API.Expressions.Request.Create",
+    "Bol.Advertising.API.Expressions.Request.Create.Expressions",
+    "Bol.Advertising.API.Expressions.Request.Create.Expressions.TypeValue",
+    "Bol.Advertising.API.Expressions.Request.Delete",
+    "Bol.Advertising.API.FreeCredits.List.Reply.CallAsFunction",
+    "Bol.Advertising.API.FreeCredits.List.Reply.CallAsFunction.FreeCredits",
+    "Bol.Advertising.API.FreeCredits.List.Reply.CallAsFunction.FreeCredits.Amount",
+    "Bol.Advertising.API.FreeCredits.List.Reply.CallAsFunction.FreeCredits.Amount.Currency",
+    "Bol.Advertising.API.FreeCredits.List.Reply.CallAsFunction.FreeCredits.Spend",
+    "Bol.Advertising.API.FreeCredits.List.Reply.CallAsFunction.FreeCredits.Spend.Currency",
+    "Bol.Advertising.API.FreeCredits.List.Reply.CallAsFunction.FreeCredits.State",
+    "Bol.Advertising.API.FreeCredits.List.RequestValues.CallAsFunction",
+    "Bol.Advertising.API.Insights.Categories.Reply.Get",
+    "Bol.Advertising.API.Insights.Categories.Reply.Get.CategoryInsights",
+    "Bol.Advertising.API.Insights.Categories.Request.Get",
+    "Bol.Advertising.API.Insights.Pdps.Reply.Get",
+    "Bol.Advertising.API.Insights.Pdps.Reply.Get.PdpInsights",
+    "Bol.Advertising.API.Insights.Pdps.Request.Get",
+    "Bol.Advertising.API.Insights.SearchTerms.Reply.Get",
+    "Bol.Advertising.API.Insights.SearchTerms.Reply.Get.SearchTermInsights",
+    "Bol.Advertising.API.Insights.SearchTerms.Request.Get",
+    "Bol.Advertising.API.Keywords.List.Reply.CallAsFunction",
+    "Bol.Advertising.API.Keywords.List.Reply.CallAsFunction.Keywords",
+    "Bol.Advertising.API.Keywords.List.Reply.CallAsFunction.Keywords.MatchType",
+    "Bol.Advertising.API.Keywords.List.Reply.CallAsFunction.Keywords.State",
+    "Bol.Advertising.API.Keywords.List.RequestValues.CallAsFunction",
+    "Bol.Advertising.API.Keywords.List.RequestValues.CallAsFunction.Filter",
+    "Bol.Advertising.API.Keywords.List.RequestValues.CallAsFunction.Filter.State",
+    "Bol.Advertising.API.Keywords.List.RequestValues.CallAsFunction.Filter.States",
+    "Bol.Advertising.API.Keywords.Reply.Create",
+    "Bol.Advertising.API.Keywords.Reply.Create.Keywords",
+    "Bol.Advertising.API.Keywords.Reply.Update",
+    "Bol.Advertising.API.Keywords.Reply.Update.Keywords",
+    "Bol.Advertising.API.Keywords.Request.Create",
+    "Bol.Advertising.API.Keywords.Request.Update",
+    "Bol.Advertising.API.Keywords.Request.Update.Keywords",
+    "Bol.Advertising.API.Keywords.Request.Update.Keywords.State",
+    "Bol.Advertising.API.NegativeKeywords.List.Reply.CallAsFunction",
+    "Bol.Advertising.API.NegativeKeywords.List.Reply.CallAsFunction.NegativeKeywords",
+    "Bol.Advertising.API.NegativeKeywords.List.Reply.CallAsFunction.NegativeKeywords.MatchType",
+    "Bol.Advertising.API.NegativeKeywords.List.RequestValues.CallAsFunction",
+    "Bol.Advertising.API.NegativeKeywords.List.RequestValues.CallAsFunction.Filter",
+    "Bol.Advertising.API.NegativeKeywords.Reply.Create",
+    "Bol.Advertising.API.NegativeKeywords.Reply.Create.NegativeKeywords",
+    "Bol.Advertising.API.NegativeKeywords.Reply.Delete",
+    "Bol.Advertising.API.NegativeKeywords.Reply.Delete.NegativeKeywords",
+    "Bol.Advertising.API.NegativeKeywords.Request.Create",
+    "Bol.Advertising.API.NegativeKeywords.Request.Delete",
+    "Bol.Advertising.API.NegativeTargetCategories.List.Reply.CallAsFunction",
+    "Bol.Advertising.API.NegativeTargetCategories.List.Reply.CallAsFunction.NegativeTargetCategories",
+    "Bol.Advertising.API.NegativeTargetCategories.List.RequestValues.CallAsFunction",
+    "Bol.Advertising.API.NegativeTargetCategories.List.RequestValues.CallAsFunction.Filter",
+    "Bol.Advertising.API.NegativeTargetCategories.Reply.Create",
+    "Bol.Advertising.API.NegativeTargetCategories.Reply.Create.NegativeTargetCategories",
+    "Bol.Advertising.API.NegativeTargetCategories.Reply.Delete",
+    "Bol.Advertising.API.NegativeTargetCategories.Reply.Delete.NegativeTargetCategories",
+    "Bol.Advertising.API.NegativeTargetCategories.Request.Create",
+    "Bol.Advertising.API.NegativeTargetCategories.Request.Delete",
+    "Bol.Advertising.API.Performance.Advertiser.Request.GetQuery",
+    "Bol.Advertising.API.Performance.Category.Reply.Get",
+    "Bol.Advertising.API.Performance.Category.Reply.Get.Total",
+    "Bol.Advertising.API.Performance.Category.Request.GetQuery",
+    "Bol.Advertising.API.Performance.Reply.Get",
+    "Bol.Advertising.API.Performance.Reply.Get.Total",
+    "Bol.Advertising.API.Performance.Request.GetQuery",
+    "Bol.Advertising.API.Performance.Request.GetQuery.EntityType",
+    "Bol.Advertising.API.Performance.SearchTerm.Reply.Get",
+    "Bol.Advertising.API.Performance.SearchTerm.Reply.Get.Total",
+    "Bol.Advertising.API.Performance.SearchTerm.Request.GetQuery",
+    "Bol.Advertising.API.Performance.TargetPage.Reply.Get",
+    "Bol.Advertising.API.Performance.TargetPage.Reply.Get.Total",
+    "Bol.Advertising.API.Performance.TargetPage.Request.GetQuery",
+    "Bol.Advertising.API.TargetCategories.List.Reply.CallAsFunction",
+    "Bol.Advertising.API.TargetCategories.List.Reply.CallAsFunction.TargetCategories",
+    "Bol.Advertising.API.TargetCategories.List.Reply.CallAsFunction.TargetCategories.State",
+    "Bol.Advertising.API.TargetCategories.List.RequestValues.CallAsFunction",
+    "Bol.Advertising.API.TargetCategories.List.RequestValues.CallAsFunction.Filter",
+    "Bol.Advertising.API.TargetCategories.List.RequestValues.CallAsFunction.Filter.States",
+    "Bol.Advertising.API.TargetCategories.Reply.Create",
+    "Bol.Advertising.API.TargetCategories.Reply.Create.TargetCategories",
+    "Bol.Advertising.API.TargetCategories.Reply.Update",
+    "Bol.Advertising.API.TargetCategories.Reply.Update.TargetCategories",
+    "Bol.Advertising.API.TargetCategories.Request.Create",
+    "Bol.Advertising.API.TargetCategories.Request.Update",
+    "Bol.Advertising.API.TargetCategories.Request.Update.TargetCategories",
+    "Bol.Advertising.API.TargetCategories.Request.Update.TargetCategories.State",
+    "Bol.Advertising.API.TargetProducts.List.Reply.CallAsFunction",
+    "Bol.Advertising.API.TargetProducts.List.Reply.CallAsFunction.TargetProducts",
+    "Bol.Advertising.API.TargetProducts.List.Reply.CallAsFunction.TargetProducts.State",
+    "Bol.Advertising.API.TargetProducts.List.RequestValues.CallAsFunction",
+    "Bol.Advertising.API.TargetProducts.List.RequestValues.CallAsFunction.Filter",
+    "Bol.Advertising.API.TargetProducts.List.RequestValues.CallAsFunction.Filter.States",
+    "Bol.Advertising.API.TargetProducts.Reply.Create",
+    "Bol.Advertising.API.TargetProducts.Reply.Create.TargetProducts",
+    "Bol.Advertising.API.TargetProducts.Reply.Update",
+    "Bol.Advertising.API.TargetProducts.Reply.Update.TargetProducts",
+    "Bol.Advertising.API.TargetProducts.Request.Create",
+    "Bol.Advertising.API.TargetProducts.Request.Create.TargetProducts",
+    "Bol.Advertising.API.TargetProducts.Request.Create.TargetProducts.State",
+    "Bol.Advertising.API.TargetProducts.Request.Update",
+    "Bol.Advertising.API.TargetProducts.Request.Update.TargetProducts",
+    "Bol.Advertising.API.TargetProducts.Request.Update.TargetProducts.State",
+    "Bol.Advertising.AccountBudgetResponse.Amount",
+    "Bol.Advertising.AccountBudgetResponse.Amount.Currency",
+    "Bol.Advertising.AccountBudgetResponse.Spend",
+    "Bol.Advertising.AccountBudgetResponse.Spend.Currency",
+    "Bol.Advertising.AccountBudgetResponse.State",
+    "Bol.Advertising.AdGroupResponse.State",
+    "Bol.Advertising.AdGroupResponse.TargetPages",
+    "Bol.Advertising.AdResponse.AdConstraints",
+    "Bol.Advertising.AdResponse.AdConstraints.Country",
+    "Bol.Advertising.AdResponse.AdConstraints.Reason",
+    "Bol.Advertising.AdResponse.State",
+    "Bol.Advertising.Bid.Currency",
+    "Bol.Advertising.CampaignResponse.CampaignConstraints",
+    "Bol.Advertising.CampaignResponse.CampaignConstraints.Reason",
+    "Bol.Advertising.CampaignResponse.CampaignType",
+    "Bol.Advertising.CampaignResponse.Constraints",
+    "Bol.Advertising.CampaignResponse.DailyBudget",
+    "Bol.Advertising.CampaignResponse.DailyBudget.Currency",
+    "Bol.Advertising.CampaignResponse.State",
+    "Bol.Advertising.CampaignResponse.TargetChannels",
+    "Bol.Advertising.CampaignResponse.TargetCountries",
+    "Bol.Advertising.CampaignResponse.TotalBudget",
+    "Bol.Advertising.CampaignResponse.TotalBudget.Currency",
+    "Bol.Advertising.CreateKeywordSchema.MatchType",
+    "Bol.Advertising.CreateKeywordSchema.State",
+    "Bol.Advertising.CreateNegativeKeywordSchema.MatchType",
+    "Bol.Advertising.CreateTargetCategorySchema.State",
+    "Bol.Advertising.ExpressionResponse.TypeValue",
+    "Bol.Advertising.KeywordResponse.MatchType",
+    "Bol.Advertising.KeywordResponse.State",
+    "Bol.Advertising.NegativeKeywordResponse.MatchType",
+    "Bol.Advertising.PerformanceMetricsWithIds.EntityType",
+    "Bol.Advertising.PerformanceMetricsWithSearchTerm.KeywordMatchType",
+    "Bol.Advertising.PerformanceMetricsWithTargetPage.TargetPage",
+    "Bol.Advertising.ProcessStatus.Status",
+    "Bol.Advertising.TargetCategoryResponse.State",
+    "Bol.Advertising.TargetProductResponse.State"
+  ],
+  "operations": {
+    "DELETE /expressions": "expressions.delete(_:)",
+    "DELETE /negative-keywords": "negativeKeywords.delete(_:)",
+    "DELETE /negative-target-categories": "negativeTargetCategories.delete(_:)",
+    "GET /budget-settings": "budgetSettings.get()",
+    "GET /bulk-reports/{report-id}#Accept=application/vnd.advertiser.v11+json": "bulkReports.get(reportId:)",
+    "GET /performance": "performance.get(_:)",
+    "GET /performance/advertiser": "performance.advertiser.get(_:)",
+    "GET /performance/category": "performance.category.get(_:)",
+    "GET /performance/search-term": "performance.searchTerm.get(_:)",
+    "GET /performance/target-page": "performance.targetPage.get(_:)",
+    "POST /account-budgets": "accountBudgets.create(_:)",
+    "POST /account-budgets/list": "accountBudgets.list.callAsFunction(_:)",
+    "POST /ad-groups": "adGroups.create(_:)",
+    "POST /ad-groups/list": "adGroups.list.callAsFunction(_:)",
+    "POST /ads": "ads.create(_:)",
+    "POST /ads/list": "ads.list.callAsFunction(_:)",
+    "POST /billing-advertiser/list": "billingAdvertiser.list.callAsFunction()",
+    "POST /bulk-reports#Accept=application/vnd.advertiser.v11+json": "bulkReports.create(_:)",
+    "POST /campaign-budgets/list": "campaignBudgets.list.callAsFunction(_:)",
+    "POST /campaigns": "campaigns.create(_:)",
+    "POST /campaigns/list": "campaigns.list.callAsFunction(_:)",
+    "POST /expressions": "expressions.create(_:)",
+    "POST /expressions/list": "expressions.list.callAsFunction(_:)",
+    "POST /free-credits/list": "freeCredits.list.callAsFunction(_:)",
+    "POST /insights/categories": "insights.categories.get(_:)",
+    "POST /insights/pdps": "insights.pdps.get(_:)",
+    "POST /insights/search-terms": "insights.searchTerms.get(_:)",
+    "POST /keywords": "keywords.create(_:)",
+    "POST /keywords/list": "keywords.list.callAsFunction(_:)",
+    "POST /negative-keywords": "negativeKeywords.create(_:)",
+    "POST /negative-keywords/list": "negativeKeywords.list.callAsFunction(_:)",
+    "POST /negative-target-categories": "negativeTargetCategories.create(_:)",
+    "POST /negative-target-categories/list": "negativeTargetCategories.list.callAsFunction(_:)",
+    "POST /target-categories": "targetCategories.create(_:)",
+    "POST /target-categories/list": "targetCategories.list.callAsFunction(_:)",
+    "POST /target-products": "targetProducts.create(_:)",
+    "POST /target-products/list": "targetProducts.list.callAsFunction(_:)",
+    "PUT /account-budgets": "accountBudgets.update(_:)",
+    "PUT /ad-groups": "adGroups.update(_:)",
+    "PUT /ads": "ads.update(_:)",
+    "PUT /budget-settings": "budgetSettings.replace(_:)",
+    "PUT /campaigns": "campaigns.update(_:)",
+    "PUT /keywords": "keywords.update(_:)",
+    "PUT /target-categories": "targetCategories.update(_:)",
+    "PUT /target-products": "targetProducts.update(_:)"
+  },
+  "types": {
+    "AccountBudgetSuccess": "AccountBudgetSuccess",
+    "AdGroupSuccess": "AdGroupSuccess",
+    "AdSuccess": "AdSuccess",
+    "BulkReportResult": "BulkReportResult",
+    "CampaignSuccess": "CampaignSuccess",
+    "Error": "Error",
+    "ExpressionSuccess": "ExpressionSuccess",
+    "KeywordSuccess": "KeywordSuccess",
+    "Link": "Link",
+    "NegativeKeywordSuccess": "NegativeKeywordSuccess",
+    "NegativeTargetCategorySuccess": "NegativeTargetCategorySuccess",
+    "PerformanceMetrics": "PerformanceMetrics",
+    "PerformanceMetricsWithCategory": "PerformanceMetricsWithCategory",
+    "PerformanceMetricsWithIds": "PerformanceMetricsWithIds",
+    "PerformanceMetricsWithSearchTerm": "PerformanceMetricsWithSearchTerm",
+    "PerformanceMetricsWithTargetPage": "PerformanceMetricsWithTargetPage",
+    "ProcessStatus": "ProcessStatus",
+    "TargetCategorySuccess": "TargetCategorySuccess",
+    "TargetProductSuccess": "TargetProductSuccess",
+    "Violation": "Violation",
+    "accountBudgetResponse": "AccountBudgetResponse",
+    "adGroupResponse": "AdGroupResponse",
+    "adResponse": "AdResponse",
+    "bid": "Bid",
+    "campaignResponse": "CampaignResponse",
+    "createKeywordSchema": "CreateKeywordSchema",
+    "createNegativeKeywordSchema": "CreateNegativeKeywordSchema",
+    "createNegativeTargetCategorySchema": "CreateNegativeTargetCategorySchema",
+    "createTargetCategorySchema": "CreateTargetCategorySchema",
+    "expressionResponse": "ExpressionResponse",
+    "keywordResponse": "KeywordResponse",
+    "negativeKeywordResponse": "NegativeKeywordResponse",
+    "negativeTargetCategoryResponse": "NegativeTargetCategoryResponse",
+    "targetCategoryResponse": "TargetCategoryResponse",
+    "targetProductResponse": "TargetProductResponse"
+  }
+}

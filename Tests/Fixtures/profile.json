@@ -1,0 +1,493 @@
+{
+  "namespace": "Bol.Advertising",
+  "module": "Bol Advertising",
+  "outer": "Bol",
+  "also": [
+    "Tests/Fixtures/campaign-management.indented.yml",
+    "Tests/Fixtures/budget-management.yml",
+    "Tests/Fixtures/reporting.yml",
+    "Tests/Fixtures/insights.yml"
+  ],
+  "formatTypes": {
+    "gtin": {
+      "type": "GS1.GeneralSpecificationsStandard.GTIN",
+      "module": "GS1_General_Specifications_Standard",
+      "json": "GS1_General_Specifications_Standard_JSON",
+      "form": "GS1_General_Specifications_Standard_Form"
+    }
+  },
+  "corrections": {
+    "components": {
+      "schemas": {
+        "ean": {
+          "format": "gtin"
+        },
+        "Violation": {
+          "required": null
+        },
+        "campaignId": {
+          "nullable": null
+        },
+        "adGroupId": {
+          "nullable": null
+        },
+        "keywordId": {
+          "nullable": null
+        },
+        "categoryId": {
+          "nullable": null
+        },
+        "targetCategoryId": {
+          "nullable": null
+        },
+        "targetProductId": {
+          "nullable": null
+        }
+      },
+      "examples": null,
+      "requestBodies": {
+        "DeleteNegativeKeywordsRequest": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "negativeKeywordIds": {
+                    "items": {
+                      "allOf": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "DeleteExpressionsRequest": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "expressionIds": {
+                    "items": {
+                      "allOf": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "DeleteNegativeTargetCategoriesRequest": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "negativeTargetCategoryIds": {
+                    "items": {
+                      "allOf": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "paths": {
+      "/search-terms": null,
+      "/insights/search-terms": {
+        "post": {
+          "summary": "Get insights for search-terms",
+          "description": "Get average winning bids for provided exact search terms",
+          "operationId": "listSearchTermInsights",
+          "tags": [
+            "insights"
+          ],
+          "requestBody": {
+            "$ref": "#/components/requestBodies/SearchTermRequestBody"
+          },
+          "responses": {
+            "200": {
+              "$ref": "#/components/responses/GetSearchTermBidInsightsResponse"
+            },
+            "400": {
+              "description": "The request could not be processed. The client needs to modify the request before submitting again.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Missing or invalid access token.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "The request could not be processed because of a server problem. Please try again later. If the problem persists, please submit a ticket.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "servers": [
+          {
+            "url": "https://api.bol.com/advertiser/sponsored-products"
+          }
+        ]
+      },
+      "/categories": null,
+      "/insights/categories": {
+        "post": {
+          "summary": "Get insights for categories",
+          "description": "Get average winning bids for provided categories",
+          "operationId": "listCategoryInsights",
+          "tags": [
+            "insights"
+          ],
+          "requestBody": {
+            "$ref": "#/components/requestBodies/CategoryRequestBody"
+          },
+          "responses": {
+            "200": {
+              "$ref": "#/components/responses/GetCategoryBidInsightsResponse"
+            },
+            "400": {
+              "description": "The request could not be processed. The client needs to modify the request before submitting again.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Missing or invalid access token.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "The request could not be processed because of a server problem. Please try again later. If the problem persists, please submit a ticket.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "servers": [
+          {
+            "url": "https://api.bol.com/advertiser/sponsored-products"
+          }
+        ]
+      },
+      "/pdps": null,
+      "/insights/pdps": {
+        "post": {
+          "summary": "Get insights for product detail pages",
+          "description": "Get average winning bids for provided pdp categories",
+          "operationId": "listPdpInsights",
+          "tags": [
+            "insights"
+          ],
+          "requestBody": {
+            "$ref": "#/components/requestBodies/PdpRequestBody"
+          },
+          "responses": {
+            "200": {
+              "$ref": "#/components/responses/GetPdpBidInsightsResponse"
+            },
+            "400": {
+              "description": "The request could not be processed. The client needs to modify the request before submitting again.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Missing or invalid access token.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              }
+            },
+            "500": {
+              "description": "The request could not be processed because of a server problem. Please try again later. If the problem persists, please submit a ticket.",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "servers": [
+          {
+            "url": "https://api.bol.com/advertiser/sponsored-products"
+          }
+        ]
+      },
+      "/advertiser/reporting/bulk-reports": null,
+      "/bulk-reports#Accept=application/vnd.advertiser.v11+json": {
+        "post": {
+          "tags": [
+            "Advertising Bulk Reporting"
+          ],
+          "summary": "Request a bulk report.",
+          "description": "Request a bulk report.",
+          "operationId": "create-report",
+          "parameters": [
+            {
+              "name": "report-type",
+              "in": "query",
+              "description": "Report type for the report. \n*  KEYWORD and TARGET_CATEGORY are the manual placement settings in manual campaigns\n*  SEARCH_TERM and CATEGORY provides placement based metrics for both automatic and manual campaigns\n",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "ADVERTISER_PERFORMANCE",
+                  "CAMPAIGN_PERFORMANCE",
+                  "AD_GROUP_PERFORMANCE",
+                  "TARGET_PAGE_PERFORMANCE",
+                  "AD_PERFORMANCE",
+                  "KEYWORD_PERFORMANCE",
+                  "TARGET_CATEGORY_PERFORMANCE",
+                  "CATEGORY_PERFORMANCE",
+                  "SEARCH_TERM_PERFORMANCE",
+                  "TARGET_PRODUCT_PERFORMANCE",
+                  "ATTRIBUTION",
+                  "BIDDING",
+                  "PDP_PERFORMANCE",
+                  "SOV",
+                  "BS_CAMPAIGN_PERFORMANCE",
+                  "BS_TARGET_PLACEMENT_PERFORMANCE"
+                ]
+              },
+              "example": "ADVERTISER_PERFORMANCE"
+            },
+            {
+              "name": "start-date",
+              "in": "query",
+              "description": "Start date (inclusive) of the period in YYYY-MM-DD format. This date cannot be more than 12 months in the past, or greater than the end-date. If no value is provided, default value is yesterday.",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date"
+              },
+              "example": "2023-12-15"
+            },
+            {
+              "name": "end-date",
+              "in": "query",
+              "description": "End date (inclusive) of the period in YYYY-MM-DD format. Cannot be the current day or in the future, or less than the start-date. If no value is provided, default value is yesterday.",
+              "required": false,
+              "schema": {
+                "type": "string",
+                "format": "date"
+              },
+              "example": "2023-12-26"
+            },
+            {
+              "name": "split-by-country",
+              "in": "query",
+              "description": "When set to true, the report will include \"country\" as a dimension. Each row in the result will be grouped by country as well. This is only available in the AD_PERFORMANCE report type.",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              },
+              "example": false
+            },
+            {
+              "name": "split-by-channel",
+              "in": "query",
+              "description": "When set to true, the report will include \"channel\" as a dimension. Each row in the result will be grouped by channel as well. This is only available in the AD_PERFORMANCE report type.",
+              "required": false,
+              "schema": {
+                "type": "boolean"
+              },
+              "example": false
+            }
+          ],
+          "responses": {
+            "202": {
+              "description": "Accepted: Successfully scheduled the request for processing.",
+              "content": {
+                "application/vnd.advertiser.v11+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ProcessStatus"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Bad request: The sent request does not meet the API specification. Please check the error message(s) for more information.",
+              "content": {
+                "application/vnd.advertiser.v11+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "servers": [
+          {
+            "url": "https://api.bol.com/advertiser/reporting"
+          }
+        ]
+      },
+      "/advertiser/reporting/bulk-reports/{report-id}": null,
+      "/bulk-reports/{report-id}#Accept=application/vnd.advertiser.v11+json": {
+        "get": {
+          "tags": [
+            "Advertising Bulk Reporting"
+          ],
+          "summary": "Retrieve a bulk report by report id",
+          "description": "Retrieve a bulk report by using the report id provided to you when requesting a bulk report.",
+          "operationId": "get-report",
+          "parameters": [
+            {
+              "name": "report-id",
+              "in": "path",
+              "description": "The report id (a.k.a \"entityId\") provided to you when requesting a bulk report.",
+              "required": true,
+              "schema": {
+                "type": "string"
+              },
+              "example": "d8a1fa3c-8304-4afb-b921-ca65eb8edb63"
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Ok: Successfully processed the request.",
+              "content": {
+                "application/vnd.advertiser.v11+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/BulkReportResult"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Bad request: The sent request does not meet the API specification. Please check the error message(s) for more information.",
+              "content": {
+                "application/vnd.advertiser.v11+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              }
+            },
+            "404": {
+              "description": "Not found: The requested item could not be found.",
+              "content": {
+                "application/vnd.advertiser.v11+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              }
+            },
+            "410": {
+              "description": "Gone: The requested resource has been permanently removed.",
+              "content": {
+                "application/vnd.advertiser.v11+json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Problem"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "servers": [
+          {
+            "url": "https://api.bol.com/advertiser/reporting"
+          }
+        ]
+      }
+    }
+  },
+  "renames": {
+    "Tests/Fixtures/budget-management.yml": {
+      "campaignIdsFilter": "budgetCampaignIdsFilter",
+      "CampaignIdsFilterRequest": "BudgetCampaignIdsFilterRequest",
+      "InternalServerError": "BudgetInternalServerError"
+    },
+    "Tests/Fixtures/reporting.yml": {
+      "Problem": "SponsoredProblem"
+    },
+    "Tests/Fixtures/insights.yml": {
+      "Problem": "SponsoredProblem",
+      "averageWinningBid": "insightAverageWinningBid"
+    }
+  },
+  "operations": {
+    "PUT /campaigns": "update",
+    "POST /campaigns/list": "callAsFunction",
+    "PUT /ad-groups": "update",
+    "POST /ad-groups/list": "callAsFunction",
+    "PUT /ads": "update",
+    "POST /ads/list": "callAsFunction",
+    "PUT /keywords": "update",
+    "POST /keywords/list": "callAsFunction",
+    "POST /negative-keywords/list": "callAsFunction",
+    "PUT /target-categories": "update",
+    "POST /target-categories/list": "callAsFunction",
+    "POST /negative-target-categories/list": "callAsFunction",
+    "PUT /target-products": "update",
+    "POST /target-products/list": "callAsFunction",
+    "POST /expressions/list": "callAsFunction",
+    "POST /campaign-budgets/list": "callAsFunction",
+    "PUT /account-budgets": "update",
+    "POST /account-budgets/list": "callAsFunction",
+    "POST /free-credits/list": "callAsFunction",
+    "POST /billing-advertiser/list": "callAsFunction",
+    "POST /insights/search-terms": "get",
+    "POST /insights/categories": "get",
+    "POST /insights/pdps": "get",
+    "POST /bulk-reports#Accept=application/vnd.advertiser.v11+json": "create",
+    "GET /bulk-reports/{report-id}#Accept=application/vnd.advertiser.v11+json": "get"
+  },
+  "steps": {
+    "/bulk-reports/{report-id}": "bulkReport"
+  },
+  "formats": {
+    "BasicCampaignConstraint": {
+      "creationDateTime": "date-time"
+    },
+    "BasicAdConstraint": {
+      "creationDateTime": "date-time"
+    }
+  }
+}
