@@ -32,13 +32,13 @@
 
         static func client(_ desk: Desk) throws -> Bol.Advertising.Path {
             let network = HTTP.Client.answered { request in await desk.answer(request) }
-            let client = try Bol.Advertising.client(
-                identifier: try .init("client"),
-                secret: try .init("secret"),
+            let login = try Bol.OAuth(
+                as: try .init("client"),
+                secret: OAuth.Hidden(try .init("secret")),
                 over: network,
                 wall: Clock.Wall(fixed: Time.Instant(secondsSinceUnixEpoch: 0))
             )
-            return Bol.Advertising.Path(Bol.Advertising.API(over: client))
+            return Bol.Advertising.Path(Bol.Advertising.API(over: login.client(at: Bol.Advertising.origin)))
         }
 
         @Test
