@@ -92,6 +92,7 @@ let package = Package(
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON IETF RFC 3339", package: "json"),
+                .product(name: "JSON Macros", package: "json"),
                 .product(name: "Bol", package: "bol-publications"),
             ]
         ),
