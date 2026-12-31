@@ -15,6 +15,8 @@ The files below are bol's own API descriptions, unchanged, read on 2026-12-27.
 
 bol's server gives `bulk-reporting.json` in more than one form at the same address: with or without the member `servers`, and with its members in another order. The rest is the same. This is the form with `servers`.
 
+Since then the weekly update (`.github/workflows/update.yml`) copies the files again, from the addresses in `source.json`, so the date and checksums above are those of the first copy, and the history of each file says when its present copy was made.
+
 ## Whose they are
 
 The files state no open licence. They are bol's and stand under bol's terms. In their field `termsOfService`, `bulk-reporting.json` names https://api.bol.com/retailer/public/Retailer-API/legal/terms-of-service.html.
@@ -23,6 +25,6 @@ They are published here by a decision of the maintainer and not by a permission 
 
 ## What was changed
 
-The files above are unchanged. `campaign-management.indented.yml` is a copy of `campaign-management.yml` with one space added before the closing bracket of two lists (lines 3247 and 3269): YAML 1.2 does not allow the bracket at the depth of the list's name, and the generator's YAML reader refuses it. The package is generated from the copy.
+The files above are unchanged. `campaign-management.indented.yml` is a copy of `campaign-management.yml` with one space added before the closing bracket of each list that closes at the depth of its name (two when it was first copied, lines 3247 and 3269): YAML 1.2 does not allow the bracket at the depth of the list's name, and the generator's YAML reader refuses it. The package is generated from the copy. `generate` writes the copy from `campaign-management.yml` each time.
 
 `profile.json` corrects what else the generator does not read well; `record.json` holds the names it gave.

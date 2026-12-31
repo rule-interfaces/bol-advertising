@@ -40,6 +40,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/clock", branch: "main"),
+        .package(url: "https://github.com/rule-codes/file-system", branch: "main"),
         .package(url: "https://github.com/rule-codes/gs1-general-specifications-standard", branch: "main", traits: ["Form", "JSON"]),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3339", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
@@ -117,7 +118,9 @@ let package = Package(
         .executableTarget(
             name: "Bol Advertising Generator",
             dependencies: [
-                .product(name: "OpenAPI Interface Command", package: "openapi", condition: .when(traits: ["Generator"]))
+                .product(name: "OpenAPI Interface Command", package: "openapi", condition: .when(traits: ["Generator"])),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["Generator"])),
+                .product(name: "File System", package: "file-system", condition: .when(traits: ["Generator"])),
             ]
         ),
         .testTarget(

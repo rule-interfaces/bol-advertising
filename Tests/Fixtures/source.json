@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://api.bol.com/advertiser/docs/specs/sponsored-products/v11/campaign-management.yml",
+    "file": "Tests/Fixtures/campaign-management.yml"
+  },
+  {
+    "url": "https://api.bol.com/advertiser/docs/specs/sponsored-products/v11/budget-management.yml",
+    "file": "Tests/Fixtures/budget-management.yml"
+  },
+  {
+    "url": "https://api.bol.com/advertiser/docs/specs/sponsored-products/v11/reporting.yml",
+    "file": "Tests/Fixtures/reporting.yml"
+  },
+  {
+    "url": "https://api.bol.com/advertiser/docs/specs/sponsored-products/v11/insights.yml",
+    "file": "Tests/Fixtures/insights.yml"
+  },
+  {
+    "url": "https://api.bol.com/retailer/public/apispec/Advertising%20Bulk%20Reporting%20API%20Group",
+    "file": "Tests/Fixtures/bulk-reporting.json"
+  }
+]
