@@ -1,5 +1,6 @@
 {
   "namespace": "Bol.Advertising",
+  "description": "Tests/Fixtures/bulk-reporting.json",
   "module": "Bol Advertising",
   "outer": "Bol",
   "also": [
