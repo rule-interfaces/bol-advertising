@@ -40,14 +40,14 @@ extension Bol.Advertising.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
             let explanation = Bol.Advertising.Failure.Explanation(title: title, detail: detail, violations: violations.isEmpty ? nil : violations)
-            try Bol.Advertising.Failure.Explanation.coder.serialize(explanation, into: &text)
+            text = try Bol.Advertising.Failure.Explanation.coder.serialize(explanation)
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
