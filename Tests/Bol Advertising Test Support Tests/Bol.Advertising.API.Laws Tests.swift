@@ -10,7 +10,7 @@ extension `Bol.Advertising.API.Laws Tests` {
         let call: Bol.Advertising.API.Call = .bulkReports(.get(.init(reportId: "57089")))
         let api = Bol.Advertising.API(sending: { request in
             guard request.target.reference == "/advertiser/reporting/bulk-reports/57089" else { return HTTP.Router.Response(status: .notFound) }
-            return HTTP.Router.Response(status: .ok, headers: [], content: #"{"url":"https://example.org/report.csv"}"#.utf8.map(Byte.init(bitPattern:)))
+            return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"url":"https://example.org/report.csv"}"#))
         })
 
         #expect(try Bol.Advertising.API.router.request(for: call).target.reference == "/advertiser/reporting/bulk-reports/57089")

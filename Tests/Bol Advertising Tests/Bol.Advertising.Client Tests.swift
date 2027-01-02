@@ -19,14 +19,14 @@
 
             func answer(_ request: IETF.RFC.`9110`.Message.Request<[Byte]>) -> IETF.RFC.`9110`.Message.Response<[Byte]> {
                 let address = request.target.reference ?? ""
-                let body = Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                let body = Swift::String(decoding: request.content ?? [], as: UTF8.self)
                 asked.append((address, request.headers[.authorization].map(\.text), request.headers[.accept].map(\.text), body))
                 var reply = "{}"
                 if address.hasPrefix("https://login.bol.com/token") {
                     tokens += 1
                     reply = #"{"access_token":"token\#(tokens)","token_type":"Bearer","expires_in":299,"scope":"advertiser"}"#
                 }
-                return .init(status: .ok, content: reply.utf8.map(Byte.init(bitPattern:)))
+                return .init(status: .ok, content: [Byte](utf8: reply))
             }
         }
 

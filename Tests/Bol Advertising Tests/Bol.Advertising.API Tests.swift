@@ -11,7 +11,7 @@ import Testing
 @Suite struct `Bol.Advertising.API Tests` {}
 
 extension `Bol.Advertising.API Tests` {
-    static func bytes(_ text: Swift.String) -> [Byte] { text.utf8.map(Byte.init(bitPattern:)) }
+    static func bytes(_ text: Swift.String) -> [Byte] { [Byte](utf8: text) }
 
     static func members(_ json: JSON) -> [Swift.String: JSON] {
         Dictionary(uniqueKeysWithValues: (json.object ?? []).map { ($0.key, $0.value) })
@@ -30,7 +30,7 @@ extension `Bol.Advertising.API Tests` {
                 guard request.method == .post,
                     request.target.reference == "/advertiser/sponsored-products/budget-management/account-budgets/list",
                     request.headers[.contentType].map(\.text) == ["application/json"],
-                    Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"page":1,"pageSize":5}"#
+                    Swift::String(decoding: request.content ?? [], as: UTF8.self) == #"{"page":1,"pageSize":5}"#
                 else { return HTTP.Router.Response(status: .badRequest) }
                 return HTTP.Router.Response(status: .ok, headers: [], content: Self.bytes(#"{"accountBudgets":[]}"#))
             })
